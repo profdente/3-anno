@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Il Principio dell'Iceberg / The Iceberg Principle - Lezione LIM Bilingue IT/EN</title>
+  <style>
+    /* Reset e Tipografia ad alta leggibilità per LIM (Self-contained, 100% offline-safe) */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-sky: #f0f9ff;
+      --bg-card: #ffffff;
+      --slate-950: #020617;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --sky-900: #0c4a6e;
+      --sky-800: #075985;
+      --sky-700: #0369a1;
+      --sky-600: #0284c7;
+      --sky-500: #0ea5e9;
+      --sky-400: #38bdf8;
+      --sky-300: #7dd3fc;
+      --sky-200: #bae6fd;
+      --sky-100: #e0f2fe;
+      --sky-50: #f0f9ff;
+      --amber-500: #f59e0b;
+      --amber-400: #fbbf24;
+      --amber-300: #fcd34d;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-200: #a7f3d0;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --rose-700: #be123c;
+      --rose-600: #e11d48;
+      --rose-500: #f43f5e;
+      --rose-200: #fecdd3;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+      --shadow-layered: 0 24px 55px -12px rgba(12, 74, 110, 0.16), 0 8px 20px -6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-card: 0 10px 24px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(3, 105, 161, 0.06);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(3, 105, 161, 0.16), transparent 45%),
+        linear-gradient(180deg, #e0f2fe 0%, #f8fafc 46%, #dbeafe 100%);
+      color: var(--slate-900);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Animazioni fluide */
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.985) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .animate-slide {
+      animation: fadeInScale 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .iceberg-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    @keyframes waveShift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-8px); }
+    }
+
+    .wave-anim {
+      animation: waveShift 4.2s ease-in-out infinite;
+    }
+
+    /* Header LIM */
+    .lim-header {
+      background: linear-gradient(180deg, #0f172a 0%, #091120 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--sky-500);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.32);
+      z-index: 30;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(14, 165, 233, 0.2);
+      border: 2px solid var(--sky-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: clamp(1rem, 1.45vw, 1.3rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .brand-subtitle {
+      font-size: clamp(0.75rem, 1vw, 0.9rem);
+      color: var(--sky-300);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    /* Selettore Lingua (IT+EN / IT / EN) */
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--slate-800);
+      border: 2px solid var(--slate-700);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-300);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .lang-btn.active {
+      background: var(--sky-500);
+      color: var(--slate-950);
+      box-shadow: 0 2px 6px rgba(14, 165, 233, 0.4);
+    }
+
+    /* Badge Stato e Progresso */
+    .status-pill {
+      background: var(--slate-800);
+      border: 2px solid var(--slate-700);
+      border-radius: 12px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phase-badge {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--sky-400);
+      color: var(--slate-950);
+    }
+
+    .phase-badge.gate-mode {
+      background: var(--amber-400);
+      color: var(--slate-950);
+    }
+
+    .progress-label {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .fullscreen-btn {
+      background: var(--sky-600);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .fullscreen-btn:hover {
+      background: var(--sky-500);
+    }
+
+    .fullscreen-btn:active {
+      transform: scale(0.97);
+    }
+
+    .teacher-btn {
+      background: var(--amber-400);
+      color: var(--slate-950);
+      border: 2px solid var(--amber-300);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+      transition: all 0.18s ease;
+    }
+
+    .teacher-btn:hover {
+      background: var(--amber-300);
+      transform: translateY(-1px);
+    }
+
+    /* Drawer Note Docente per LIM */
+    .teacher-drawer {
+      position: fixed;
+      top: 76px;
+      right: 20px;
+      width: min(440px, calc(100vw - 40px));
+      max-height: calc(100vh - 165px);
+      overflow-y: auto;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid var(--amber-400);
+      border-radius: 22px;
+      padding: 20px 22px;
+      box-shadow: 0 24px 50px rgba(2, 6, 23, 0.55);
+      z-index: 50;
+      display: none;
+      user-select: text;
+    }
+
+    .teacher-drawer.open {
+      display: block;
+      animation: fadeInScale 0.25s ease forwards;
+    }
+
+    .teacher-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+    }
+
+    .teacher-tag {
+      font-size: 0.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--amber-400);
+    }
+
+    .teacher-close-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .teacher-section {
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .teacher-section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--sky-300);
+      margin-bottom: 6px;
+    }
+
+    .teacher-section-body {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    /* Barra avanzamento superiore */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--slate-200);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sky-500), var(--sky-800));
+      transition: width 0.45s ease;
+    }
+
+    /* Area Centrale */
+    .stage-area {
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px;
+      overflow-y: auto;
+    }
+
+    .slide-card {
+      width: 100%;
+      max-width: 1320px;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+      border-radius: 28px;
+      border: 2px solid var(--sky-200);
+      box-shadow: var(--shadow-layered);
+      padding: 26px 34px;
+      position: relative;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 1060px;
+      background: linear-gradient(180deg, #ffffff 0%, #fffdf7 100%);
+      border-radius: 28px;
+      border: 3px solid var(--amber-400);
+      box-shadow: var(--shadow-layered);
+      padding: 28px 36px;
+    }
+
+    /* Tipografia Bilingue */
+    .en-sub {
+      display: block;
+      color: var(--sky-700);
+      font-weight: 600;
+      font-style: italic;
+      margin-top: 3px;
+    }
+
+    .en-sub-light {
+      display: block;
+      color: var(--sky-200);
+      font-weight: 500;
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .en-sub-dark {
+      display: block;
+      color: var(--slate-600);
+      font-weight: 600;
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    /* Layout interno slide */
+    .slide-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .category-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: var(--sky-100);
+      color: var(--sky-900);
+      border: 1px solid var(--sky-300);
+    }
+
+    .unlocked-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--emerald-100);
+      color: var(--emerald-700);
+      border: 1px solid var(--emerald-200);
+    }
+
+    .slide-title {
+      font-size: clamp(1.5rem, 2.3vw, 2.2rem);
+      font-weight: 900;
+      color: var(--slate-900);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(1rem, 1.25vw, 1.18rem);
+      color: var(--slate-700);
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    .slide-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    @media (max-width: 1024px) {
+      .slide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quote-box {
+      background: linear-gradient(135deg, var(--sky-900), var(--sky-700));
+      color: #ffffff;
+      padding: 16px 20px;
+      border-radius: 18px;
+      border-left: 8px solid var(--amber-400);
+      margin-bottom: 16px;
+      box-shadow: 0 6px 16px rgba(3, 105, 161, 0.2);
+    }
+
+    .quote-text {
+      font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .concept-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid var(--slate-200);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .concept-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--sky-400);
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      box-shadow: 0 14px 28px -8px rgba(3, 105, 161, 0.16);
+    }
+
+    .concept-card:hover {
+      border-color: var(--sky-400);
+      background: var(--sky-50);
+    }
+
+    .concept-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--sky-600);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .concept-heading {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .concept-body {
+      font-size: 0.96rem;
+      color: var(--slate-700);
+      line-height: 1.42;
+    }
+
+    .lab-focus-box {
+      background: var(--amber-50);
+      border: 2px solid var(--amber-300);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .lab-badge-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--amber-400);
+      color: var(--slate-950);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 900;
+    }
+
+    .lab-focus-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #92400e;
+      margin-bottom: 3px;
+    }
+
+    .lab-focus-text {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.38;
+    }
+
+    /* Iceberg Container */
+    .iceberg-wrapper {
+      background: linear-gradient(180deg, #f0f9ff 0%, #bae6fd 38%, #0369a1 100%);
+      border-radius: 24px;
+      border: 3px solid var(--sky-300);
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(3, 105, 161, 0.18);
+      text-align: center;
+    }
+
+    .iceberg-top-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--sky-900);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .iceberg-footer-pills {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .iceberg-footer-pills span {
+      background: rgba(15, 23, 42, 0.78);
+      padding: 5px 10px;
+      border-radius: 10px;
+      flex: 1;
+    }
+
+    /* Stili Questionario Gate */
+    .gate-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--slate-100);
+    }
+
+    .gate-lock-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--amber-400);
+      color: var(--slate-950);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .gate-question-box {
+      background: var(--slate-900);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      border-left: 8px solid var(--sky-400);
+    }
+
+    .gate-question-text {
+      font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      border-radius: 18px;
+      border: 3px solid var(--slate-300);
+      background: var(--slate-50);
+      color: var(--slate-900);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover {
+      background: var(--sky-50);
+      border-color: var(--sky-500);
+      transform: translateX(3px);
+    }
+
+    .option-btn.correct {
+      background: var(--emerald-50);
+      border-color: var(--emerald-500);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+    }
+
+    .option-btn.wrong {
+      background: var(--rose-50);
+      border-color: var(--rose-500);
+      box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.2);
+    }
+
+    .option-letter {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--sky-600);
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--emerald-600);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--rose-600);
+    }
+
+    .option-text {
+      font-size: clamp(1rem, 1.25vw, 1.18rem);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    /* Box Feedback Gate */
+    .feedback-neutral {
+      background: var(--sky-50);
+      border: 2px solid var(--sky-200);
+      border-radius: 18px;
+      padding: 16px 20px;
+      color: var(--sky-900);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .feedback-success {
+      background: var(--emerald-100);
+      border: 3px solid var(--emerald-500);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .feedback-error {
+      background: var(--rose-100);
+      border: 3px solid var(--rose-500);
+      border-radius: 18px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .unlock-cta-btn {
+      background: var(--emerald-600);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 24px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .unlock-cta-btn:hover {
+      background: var(--emerald-700);
+    }
+
+    .unlock-cta-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Footer Navigazione */
+    .lim-footer {
+      background: #ffffff;
+      border-top: 2px solid var(--sky-200);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn-prev {
+      background: var(--slate-100);
+      color: var(--slate-800);
+      border: 2px solid var(--slate-300);
+    }
+
+    .nav-btn-prev:hover:not(:disabled) {
+      background: var(--slate-200);
+    }
+
+    .nav-btn-next {
+      background: var(--sky-600);
+      color: #ffffff;
+      border: 2px solid var(--sky-700);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+
+    .nav-btn-next:hover:not(:disabled) {
+      background: var(--sky-700);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .dots-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .step-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid var(--slate-300);
+      background: var(--slate-200);
+      color: var(--slate-500);
+      font-weight: 900;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: not-allowed;
+      transition: all 0.2s;
+    }
+
+    .step-dot.unlocked {
+      background: var(--emerald-100);
+      border-color: var(--emerald-500);
+      color: var(--emerald-800);
+      cursor: pointer;
+    }
+
+    .step-dot.active {
+      background: var(--sky-600);
+      border-color: var(--sky-900);
+      color: #ffffff;
+      transform: scale(1.1);
+      cursor: pointer;
+    }
+
+    /* Riepilogo finale */
+    .summary-banner {
+      background: linear-gradient(135deg, var(--emerald-700), #0f766e);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-top: 14px;
+      border: 2px solid var(--emerald-200);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .reset-btn {
+      background: #ffffff;
+      color: var(--emerald-700);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Toast non bloccante */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--slate-900);
+      color: #ffffff;
+      border: 2px solid var(--amber-400);
+      padding: 12px 22px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 60;
+      text-align: center;
+    }
+
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIORE LIM -->
+  <header class="lim-header">
+    <div class="header-brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 4 12 20 12 12 2"></polygon>
+          <polygon points="4 12 8 21 16 21 20 12 4 12" fill="rgba(56,189,248,0.25)"></polygon>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title" id="headerTitle">
+          Quello che non si vede è sempre il lavoro più importante / What is unseen is always the most important work
+        </div>
+        <div class="brand-subtitle">
+          Prof. Vincenzo Dente • Esercitazioni di Laboratorio Odontotecnico (Classi 3F, 4F, 5F) – Istituto Alfonso Casanova
+        </div>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <!-- Selettore Modalità Lingua -->
+      <div class="lang-switcher" role="group" aria-label="Selettore Lingua / Language Selector">
+        <button class="lang-btn active" id="langDual" onclick="setLanguageMode('dual')">🇮🇹 + 🇬🇧 Bilingue</button>
+        <button class="lang-btn" id="langIt" onclick="setLanguageMode('it')">🇮🇹 Solo IT</button>
+        <button class="lang-btn" id="langEn" onclick="setLanguageMode('en')">🇬🇧 Only EN</button>
+      </div>
+
+      <!-- Indicatore Slide / Gate -->
+      <div class="status-pill">
+        <span class="phase-badge" id="phaseBadge">SLIDE</span>
+        <span class="progress-label" id="progressText">1 / 10</span>
+      </div>
+
+      <!-- Schermo Intero LIM -->
+      <button class="fullscreen-btn" onclick="toggleFullscreen()" title="Schermo Intero / Fullscreen">
+        <span id="fsIcon">⛶</span>
+        <span id="fsLabel">Schermo Intero</span>
+      </button>
+
+      <!-- Modalità Docente / Teacher Notes -->
+      <button class="teacher-btn" id="teacherToggleBtn" onclick="toggleTeacherDrawer()" title="Note Docente / Teacher Notes">
+        <span>📋</span>
+        <span id="teacherBtnLabel">Note Docente</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CASSETTO NOTE DOCENTE (OPZIONALE ALLA LIM) -->
+  <aside class="teacher-drawer" id="teacherDrawer" aria-label="Note Docente / Teacher Notes">
+    <div class="teacher-drawer-head">
+      <div>
+        <div class="teacher-tag" id="teacherDrawerTag">MODALITÀ DOCENTE · ISTITUTO ALFONSO CASANOVA</div>
+        <div style="font-size: 1.05rem; font-weight: 900; margin-top: 2px;">
+          Dirigente: Prof.ssa Palmira Masillo • Docente: Prof. Vincenzo Dente
+        </div>
+      </div>
+      <button class="teacher-close-btn" onclick="toggleTeacherDrawer()" aria-label="Chiudi note">✕</button>
+    </div>
+    <div id="teacherDrawerContent"></div>
+  </aside>
+
+  <!-- BARRA PROGRESSIVA -->
+  <div class="progress-track">
+    <div class="progress-fill" id="progressBar" style="width: 10%;"></div>
+  </div>
+
+  <!-- AREA CONTENUTO PRINCIPALE -->
+  <main class="stage-area" id="stageArea"></main>
+
+  <!-- BARRA NAVIGAZIONE INFERIORE -->
+  <footer class="lim-footer">
+    <button class="nav-btn nav-btn-prev" id="prevBtn" onclick="goBack()">
+      <span>←</span>
+      <span id="prevLabel">Precedente / Previous</span>
+    </button>
+
+    <div class="dots-container" id="stepDots"></div>
+
+    <button class="nav-btn nav-btn-next" id="nextBtn" onclick="goForward()">
+      <span id="nextLabel">Questionario Gate 1 / Gate Quiz 1</span>
+      <span>→</span>
+    </button>
+  </footer>
+
+  <!-- NOTIFICA TOAST -->
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    /**
+     * STATO GLOBALE DELL'APPLICAZIONE
+     */
+    let langMode = "dual"; // "dual" (IT + EN), "it" (Solo Italiano), "en" (Only English)
+    let currentSlideIndex = 0; // 0..9
+    let isGateView = false;    // false = Slide, true = Questionario Gate
+    let unlockedSlideMax = 0;  // Indice massimo slide sbloccata
+    let gateAttempts = {};     // Tentativi per Gate
+    let selectedOptionIndex = null;
+    let gateSolvedCurrent = false;
+
+    /**
+     * HELPER BILINGUE: Restituisce il testo formattato in base alla modalità scelta (IT+EN, IT, EN)
+     */
+    function bi(itText, enText, subClass = "en-sub") {
+      if (langMode === "it") return itText;
+      if (langMode === "en") return enText;
+      return `${itText}<span class="${subClass}">${enText}</span>`;
+    }
+
+    function biInline(itText, enText) {
+      if (langMode === "it") return itText;
+      if (langMode === "en") return enText;
+      return `${itText} / ${enText}`;
+    }
+
+    /**
+     * CONTENUTI COMPLETI BILINGUI (10 SLIDE + 9 GATE BLOCCANTI)
+     * Adattati per le classi serali 3F, 4F, 5F di Laboratorio Odontotecnico - Istituto Alfonso Casanova
+     */
+    const lessonData = [
+      {
+        slideNumber: 1,
+        highlightKey: "all",
+        tagIt: "SLIDE 1 · INTRODUZIONE E IL PARADOSSO DELL'ICEBERG",
+        tagEn: "SLIDE 1 · INTRODUCTION & THE ICEBERG PARADOX",
+        titleIt: "Il Paradosso dell'Iceberg in Laboratorio Odontotecnico",
+        titleEn: "The Iceberg Paradox in the Dental Technician Laboratory",
+        subtitleIt: "Ciò che si osserva in superficie (10%) esiste solo grazie alla massa nascosta sotto il livello dell'acqua (90%).",
+        subtitleEn: "What is visible on the surface (10%) exists only thanks to the hidden mass beneath the waterline (90%).",
+        quoteIt: "«Quello che non si vede è sempre il lavoro più importante.»",
+        quoteEn: "“What is not seen is always the most important work.”",
+        cards: [
+          {
+            icon: "👁️",
+            headIt: "La Punta Emersa (10% Visibile)",
+            headEn: "The Emerged Tip (10% Visible)",
+            bodyIt: "Una corona in disilicato di litio o zirconia lucidata a specchio, un'estetica armoniosa o un ottimo esito alla prova pratica: è ciò che si nota subito.",
+            bodyEn: "A mirror-polished lithium disilicate or zirconia crown, harmonious aesthetics, or a strong practical exam result: what is noticed right away."
+          },
+          {
+            icon: "🌊",
+            headIt: "La Base Sommersa (90% Invisibile)",
+            headEn: "The Submerged Base (90% Invisible)",
+            bodyIt: "Chiusura marginale precisa, spessori e traslucenza controllati, gestione del montaggio in articolatore e ore di studio serale dopo il lavoro.",
+            bodyEn: "Accurate marginal fit, controlled thickness and translucency, articulator mounting, and evening study hours after daily work."
+          }
+        ],
+        labIt: "3F–5F: Senza base sommersa sul modello master e sul margine cervicale, anche la superficie più lucida fallisce nella prova clinica.",
+        labEn: "3F–5F: Without a solid submerged base on the master cast and cervical margin, even the shiniest surface fails clinically.",
+        teacherPromptIt: "Chiedi alla classe serale: «Quale fase nascosta richiede più pazienza prima di arrivare alla rifinitura finale?»",
+        teacherPromptEn: "Ask the evening class: “Which hidden step requires the most patience before reaching final finishing?”",
+        gate: {
+          gateNumber: 1,
+          qIt: "Secondo il Paradosso dell'Iceberg in Laboratorio Odontotecnico, perché il 90% sommerso è decisivo?",
+          qEn: "According to the Iceberg Paradox in the Dental Lab, why is the submerged 90% decisive?",
+          options: [
+            {
+              it: "Perché il lavoro invisibile (chiusura marginale, spessori adeguati, occlusione e studio) sostiene la qualità e la durata del manufatto.",
+              en: "Because invisible work (marginal fit, proper thickness, occlusion, and study) supports the quality and longevity of the restoration."
+            },
+            {
+              it: "Perché in laboratorio conta solo la lucidatura estetica esterna e non l'adattamento sul moncone.",
+              en: "Because in the lab only external aesthetic polishing matters, not the fit on the die."
+            },
+            {
+              it: "Perché la punta dell'iceberg galleggia da sola senza bisogno di alcuna base sottostante.",
+              en: "Because the tip of the iceberg floats on its own without needing any underlying base."
+            }
+          ],
+          correctIndex: 0,
+          expIt: "Esatto! La precisione invisibile sul moncone e in articolatore determina la tenuta e l'affidabilità della protesi.",
+          expEn: "Spot on! Invisible precision on the die and articulator determines the fit and reliability of the prosthesis.",
+          hintIt: "Pensa a cosa succede a una corona esteticamente gradevole ma con margine impreciso o spessori critici.",
+          hintEn: "Think about what happens to an aesthetic crown with an inaccurate margin or critical wall thickness."
+        }
+      },
+      {
+        slideNumber: 2,
+        highlightKey: "successo",
+        tagIt: "SLIDE 2 · PARTE EMERSA: IL SUCCESSO",
+        tagEn: "SLIDE 2 · EMERGED PART: SUCCESS",
+        titleIt: "Successo: Il Risultato Visibile del Tuo Impegno",
+        titleEn: "Success: The Visible Result of Your Commitment",
+        subtitleIt: "Chi guarda dall'esterno vede il traguardo raggiunto, non le ore trascorse tra cera, gesso, disilicato, zirconia o CAD/CAM.",
+        subtitleEn: "Outsiders see the milestone achieved, not the hours spent with wax, stone, lithium disilicate, zirconia, or CAD/CAM.",
+        quoteIt: "«Il successo al banco di prova è il riflesso concreto della costanza quotidiana.»",
+        quoteEn: "“Success at the workbench is the concrete reflection of daily consistency.”",
+        cards: [
+          {
+            icon: "🦷",
+            headIt: "Funzione, Estetica e Traslucenza",
+            headEn: "Function, Aesthetics & Translucency",
+            bodyIt: "Quando un restauro in disilicato di litio o zirconia presenta spessori corretti, traslucenza naturale e contatti equilibrati, il successo è evidente.",
+            bodyEn: "When a lithium disilicate or zirconia restoration shows proper thickness, natural translucency, and balanced contacts, success is clear."
+          },
+          {
+            icon: "🎓",
+            headIt: "Traguardi nel Corso Serale (3F–5F)",
+            headEn: "Milestones in the Evening Course (3F–5F)",
+            bodyIt: "Superare una prova in 3F, 4F o 5F conciliando lavoro, famiglia e lezioni serali vale doppio perché costruito con sacrificio reale.",
+            bodyEn: "Passing a test in 3F, 4F, or 5F while balancing work, family, and evening classes counts double because it is built on real effort."
+          }
+        ],
+        labIt: "3F–5F: Il successo non è un lampo improvviso, ma la somma di passaggi controllati dal modello fino alla rifinitura.",
+        labEn: "3F–5F: Success is not a sudden flash, but the sum of controlled steps from master cast to finishing.",
+        teacherPromptIt: "Invita gli studenti a citare un manufatto o una prova in cui la cura invisibile ha fatto la differenza.",
+        teacherPromptEn: "Invite students to name a restoration or test where unseen care made the difference.",
+        gate: {
+          gateNumber: 2,
+          qIt: "Cosa rappresenta la parola 'SUCCESSO' nella punta emersa dell'iceberg?",
+          qEn: "What does the word 'SUCCESS' represent on the emerged tip of the iceberg?",
+          options: [
+            {
+              it: "Un risultato casuale che arriva senza allenamento né rispetto dei parametri tecnici.",
+              en: "A random outcome that arrives without practice or respect for technical parameters."
+            },
+            {
+              it: "Il risultato finale visibile (manufatto preciso, estetica e funzione corrette, prova superata) sostenuto dal lavoro nascosto.",
+              en: "The visible final outcome (accurate prosthesis, proper aesthetics and function, passed test) supported by hidden work."
+            },
+            {
+              it: "La fase iniziale in cui compaiono le prime bolle nel gesso o nella cera.",
+              en: "The initial stage where the first bubbles appear in stone or wax."
+            }
+          ],
+          correctIndex: 1,
+          expIt: "Perfetto! Il successo è il vertice visibile che nasce da una base tecnica solida e costante.",
+          expEn: "Perfect! Success is the visible peak born from a solid and consistent technical foundation.",
+          hintIt: "Osserva il vertice superiore dell'iceberg: è ciò che emerge dopo tutto il lavoro preparatorio.",
+          hintEn: "Look at the top peak of the iceberg: it is what emerges after all preparatory work."
+        }
+      },
+      {
+        slideNumber: 3,
+        highlightKey: "opportunita",
+        tagIt: "SLIDE 3 · PARTE EMERSA: NUOVE OPPORTUNITÀ",
+        tagEn: "SLIDE 3 · EMERGED PART: NEW OPPORTUNITIES",
+        titleIt: "Nuove Opportunità: Dalla Precisione al Futuro Digitale",
+        titleEn: "New Opportunities: From Precision to the Digital Future",
+        subtitleIt: "L'affidabilità dimostrata in laboratorio apre l'accesso a lavorazioni evolute, tecnologie digitali e collaborazioni qualificate.",
+        subtitleEn: "Reliability shown in the lab opens access to advanced procedures, digital technologies, and qualified collaborations.",
+        quoteIt: "«Le opportunità professionali premiano chi unisce sensibilità manuale e metodo rigoroso.»",
+        quoteEn: "“Professional opportunities reward those who combine manual sensitivity with a rigorous method.”",
+        cards: [
+          {
+            icon: "💻",
+            headIt: "CAD/CAM, Zirconia e Disilicato",
+            headEn: "CAD/CAM, Zirconia & Lithium Disilicate",
+            bodyIt: "Chi sa valutare spessori minimi, chiusure marginali e morfologia occlusale gestisce con sicurezza sia la modellazione analogica sia il progetto digitale.",
+            bodyEn: "Those who evaluate minimum wall thickness, marginal fit, and occlusal morphology handle both analog waxing and digital design with confidence."
+          },
+          {
+            icon: "🤝",
+            headIt: "Fiducia di Clinici e Titolari di Lab",
+            headEn: "Trust from Clinicians & Lab Owners",
+            bodyIt: "Un tecnico che consegna lavori precisi e puntuali riceve incarichi più complessi e cresce nella rete professionale del settore.",
+            bodyEn: "A technician who delivers accurate, on-time restorations receives more complex cases and grows in the professional network."
+          }
+        ],
+        labIt: "3F–5F: La tecnologia CAD/CAM amplifica la competenza: senza basi anatomiche e occlusali il software non basta.",
+        labEn: "3F–5F: CAD/CAM technology amplifies competence: without anatomical and occlusal foundations, software alone is not enough.",
+        teacherPromptIt: "Collega la 3F, 4F e 5F: quali nuove competenze tecniche si aprono man mano che cresce la precisione?",
+        teacherPromptEn: "Connect 3F, 4F, and 5F: which new technical skills open up as precision grows?",
+        gate: {
+          gateNumber: 3,
+          qIt: "Perché la cura dei dettagli in laboratorio genera 'Nuove Opportunità' nel settore odontotecnico?",
+          qEn: "Why does attention to detail in the lab generate 'New Opportunities' in the dental sector?",
+          options: [
+            {
+              it: "Perché dimostra affidabilità e competenza, aprendo accesso a casi più complessi, flusso digitale/CAD-CAM e crescita professionale.",
+              en: "Because it proves reliability and competence, opening access to more complex cases, digital/CAD-CAM workflows, and career growth."
+            },
+            {
+              it: "Perché con i sistemi CAD/CAM non serve più controllare margini, spessori o traslucenza.",
+              en: "Because with CAD/CAM systems you no longer need to check margins, thickness, or translucency."
+            },
+            {
+              it: "Perché le opportunità lavorative non dipendono mai dalla qualità tecnica del manufatto.",
+              en: "Because job opportunities never depend on the technical quality of the restoration."
+            }
+          ],
+          correctIndex: 0,
+          expIt: "Ottimo! La qualità costante rende affidabili agli occhi di colleghi, titolari di laboratorio e clinici.",
+          expEn: "Great job! Consistent quality makes you reliable in the eyes of colleagues, lab owners, and clinicians.",
+          hintIt: "Quali qualità spingono un laboratorio ad affidare lavori in zirconia o disilicato a un tecnico?",
+          hintEn: "Which qualities lead a lab to entrust zirconia or lithium disilicate cases to a technician?"
+        }
+      },
+      {
+        slideNumber: 4,
+        highlightKey: "promozione",
+        tagIt: "SLIDE 4 · PARTE EMERSA: PROMOZIONE",
+        tagEn: "SLIDE 4 · EMERGED PART: PROMOTION",
+        titleIt: "Promozione: Crescere dalla 3F alla 5F e nella Professione",
+        titleEn: "Promotion: Advancing from 3F to 5F and in the Profession",
+        subtitleIt: "Il passaggio d'anno nel corso serale e l'avanzamento di ruolo in laboratorio sono il frutto di un percorso costruito passo dopo passo.",
+        subtitleEn: "Advancing through the evening course and moving up in the lab are the result of a path built step by step.",
+        quoteIt: "«Ogni livello raggiunto racconta la tenacia di chi non ha mollato nei momenti impegnativi.»",
+        quoteEn: "“Every level reached tells the tenacity of those who did not give up during demanding moments.”",
+        cards: [
+          {
+            icon: "📈",
+            headIt: "Dalla 3F alla 4F fino alla 5F",
+            headEn: "From 3F to 4F up to 5F",
+            bodyIt: "Ogni anno alza il livello di complessità: dalle basi morfologiche e modellazione, alle protesi fisse/rimovibili e digitali, fino all'Esame di Stato in 5F.",
+            bodyEn: "Each year raises complexity: from morphological bases and waxing, to fixed/removable and digital prosthetics, up to the 5F State Exam."
+          },
+          {
+            icon: "🏆",
+            headIt: "Responsabilità e Autonomia al Banco",
+            headEn: "Responsibility & Autonomy at the Bench",
+            bodyIt: "La promozione professionale arriva quando sai gestire un intero ciclo operativo con controllo qualità e spirito di squadra.",
+            bodyEn: "Career promotion comes when you can manage an entire workflow with quality control and teamwork."
+          }
+        ],
+        labIt: "3F–5F: All'Istituto Alfonso Casanova il percorso serale valorizza chi trasforma l'impegno quotidiano in padronanza.",
+        labEn: "3F–5F: At Istituto Alfonso Casanova, the evening course values those who turn daily effort into mastery.",
+        teacherPromptIt: "Chiedi agli studenti di 3F, 4F e 5F: qual è il salto di qualità più importante affrontato nell'ultimo anno?",
+        teacherPromptEn: "Ask 3F, 4F, and 5F students: what is the most important leap in quality faced over the past year?",
+        gate: {
+          gateNumber: 4,
+          qIt: "Cosa accomuna la 'Promozione' nel percorso scolastico (3F → 4F → 5F) e la crescita di ruolo in laboratorio?",
+          qEn: "What do 'Promotion' in the school path (3F → 4F → 5F) and role growth in the lab have in common?",
+          options: [
+            {
+              it: "Sono tappe costruite con costanza, studio e padronanza progressiva delle competenze tecniche e operative.",
+              en: "They are milestones built through consistency, study, and progressive mastery of technical and operational skills."
+            },
+            {
+              it: "Si ottengono saltando le fasi di base per andare subito alle lavorazioni più difficili.",
+              en: "They are achieved by skipping basic stages to jump straight to the hardest procedures."
+            },
+            {
+              it: "Dipendono esclusivamente dalla fortuna durante la verifica finale.",
+              en: "They depend exclusively on luck during the final test."
+            }
+          ],
+          correctIndex: 0,
+          expIt: "Benissimo! La promozione autentica nasce dalla continuità e dalla maturazione delle competenze.",
+          expEn: "Well done! Authentic promotion comes from continuity and maturing skills.",
+          hintIt: "Pensa al percorso che porta dalle basi della 3F alle prove complete della 5F.",
+          hintEn: "Think about the path leading from 3F fundamentals to complete 5F trials."
+        }
+      },
+      {
+        slideNumber: 5,
+        highlightKey: "waterline",
+        tagIt: "SLIDE 5 · LA LINEA DELL'ACQUA: SOTTO LA SUPERFICIE",
+        tagEn: "SLIDE 5 · THE WATERLINE: BENEATH THE SURFACE",
+        titleIt: "Oltre la Linea dell'Acqua: Il Lavoro Invisibile che Regge Tutto",
+        titleEn: "Beyond the Waterline: The Unseen Work That Holds Everything",
+        subtitleIt: "Sotto la linea dell'acqua si trovano i 5 pilastri dell'infografica: Dubbi, Orientamento, Confronto, Mentoring ed Errori.",
+        subtitleEn: "Below the waterline lie the 5 pillars of the infographic: Doubts, Orientation, Comparison, Mentoring, and Mistakes.",
+        quoteIt: "«Ciò che non appare in vetrina è spesso ciò che tiene in piedi la qualità nel tempo.»",
+        quoteEn: "“What does not appear on display is often what sustains quality over time.”",
+        cards: [
+          {
+            icon: "⚓",
+            headIt: "I 5 Pilastri Sommersi dell'Iceberg",
+            headEn: "The 5 Submerged Pillars of the Iceberg",
+            bodyIt: "Dubbi, Orientamento, Confronto, Mentoring ed Errori sono processi spesso faticosi e silenziosi, ma indispensabili per crescere davvero.",
+            bodyEn: "Doubts, Orientation, Comparison, Mentoring, and Mistakes are often demanding, quiet processes, yet essential for real growth."
+          },
+          {
+            icon: "🔬",
+            headIt: "Controlli Nascosti in Laboratorio",
+            headEn: "Hidden Checks in the Laboratory",
+            bodyIt: "Verificare il margine, controllare gli spessori di parete, valutare la traslucenza e dialogare col clinico avvengono prima della consegna.",
+            bodyEn: "Checking the margin, verifying wall thickness, assessing translucency, and communicating with the clinician happen before delivery."
+          }
+        ],
+        labIt: "3F–5F: Nelle prossime 5 slide esamineremo ciascuno dei 5 pilastri sommersi con esempi pratici di banco.",
+        labEn: "3F–5F: In the next 5 slides we will examine each of the 5 submerged pillars with practical bench examples.",
+        teacherPromptIt: "Fai notare la linea dell'acqua sull'SVG: tutto ciò che è sotto sostiene i 3 risultati in alto.",
+        teacherPromptEn: "Point out the waterline on the SVG: everything beneath supports the 3 outcomes at the top.",
+        gate: {
+          gateNumber: 5,
+          qIt: "Quali sono i 5 elementi presenti nella parte sommersa dell'iceberg?",
+          qEn: "Which 5 elements are located in the submerged part of the iceberg?",
+          options: [
+            {
+              it: "Successo, Promozione, Nuove Opportunità, Estetica e Lucidatura.",
+              en: "Success, Promotion, New Opportunities, Aesthetics, and Polishing."
+            },
+            {
+              it: "Dubbi, Orientamento, Confronto, Mentoring ed Errori.",
+              en: "Doubts, Orientation, Comparison, Mentoring, and Mistakes."
+            },
+            {
+              it: "Solo Errori e Promozione.",
+              en: "Only Mistakes and Promotion."
+            }
+          ],
+          correctIndex: 1,
+          expIt: "Esatto! Dubbi, Orientamento, Confronto, Mentoring ed Errori compongono la massa sommersa dell'iceberg.",
+          expEn: "Exact! Doubts, Orientation, Comparison, Mentoring, and Mistakes form the submerged mass of the iceberg.",
+          hintIt: "Guarda l'area blu sotto la linea dell'acqua: ci sono 5 etichette chiave.",
+          hintEn: "Look at the blue area below the waterline: there are 5 key labels."
+        }
+      },
+      {
+        slideNumber: 6,
+        highlightKey: "dubbi",
+        tagIt: "SLIDE 6 · PARTE SOMMERSA: DUBBI",
+        tagEn: "SLIDE 6 · SUBMERGED PART: DOUBTS",
+        titleIt: "Dubbi: Fermarsi a Verificare Prima di Procedere",
+        titleEn: "Doubts: Pausing to Verify Before Moving Forward",
+        subtitleIt: "In laboratorio odontotecnico un dubbio tempestivo è uno strumento di controllo qualità, non un segno di debolezza.",
+        subtitleEn: "In a dental lab, a timely doubt is a quality-control tool, not a sign of weakness.",
+        quoteIt: "«Meglio fermarsi un minuto per un dubbio tecnico che rifare un manufatto per troppa fretta.»",
+        quoteEn: "“Better to pause for a minute over a technical doubt than remake a restoration due to haste.”",
+        cards: [
+          {
+            icon: "❓",
+            headIt: "Dubbi su Margini, Spessori e Traslucenza",
+            headEn: "Doubts on Margins, Thickness & Translucency",
+            bodyIt: "«Il margine chiude senza scalini?», «Lo spessore in zirconia o disilicato è sufficiente a reggere i carichi e dare la giusta traslucenza?»",
+            bodyEn: "“Does the margin seat with no steps?”, “Is zirconia or lithium disilicate thickness sufficient for loads and proper translucency?”"
+          },
+          {
+            icon: "🛡️",
+            headIt: "Dal Dubbio alla Misura Oggettiva",
+            headEn: "From Doubt to Objective Measurement",
+            bodyIt: "Misurare, ingrandire, controllare i contatti o chiedere conferma trasforma il dubbio in una scelta tecnica consapevole.",
+            bodyEn: "Measuring, magnifying, checking contacts, or asking for confirmation turns doubt into a conscious technical choice."
+          }
+        ],
+        labIt: "3F–5F: Quando hai un dubbio su un passaggio, fermati e verificalo prima di passare alla fase successiva.",
+        labEn: "3F–5F: Whenever you have a doubt about a step, stop and verify it before moving to the next phase.",
+        teacherPromptIt: "Chiedi: «In quale fase di lavorazione è più importante avere un dubbio prima di chiudere il lavoro?»",
+        teacherPromptEn: "Ask: “At which stage is it most important to have a doubt before finishing the piece?”",
+        gate: {
+          gateNumber: 6,
+          qIt: "Qual è il modo più efficace per affrontare i 'Dubbi' durante una lavorazione odontotecnica?",
+          qEn: "What is the most effective way to handle 'Doubts' during a dental lab procedure?",
+          options: [
+            {
+              it: "Andare avanti in fretta senza controllare, sperando che il problema non si noti.",
+              en: "Rushing ahead without checking, hoping the issue goes unnoticed."
+            },
+            {
+              it: "Verificare con metodo (misure, controlli visivi/strumentali o confronto) prima di proseguire.",
+              en: "Verifying methodically (measurements, visual/instrumental checks, or comparison) before proceeding."
+            },
+            {
+              it: "Nascondere il dubbio e saltare il controllo finale.",
+              en: "Hiding the doubt and skipping the final check."
+            }
+          ],
+          correctIndex: 1,
+          expIt: "Ottimo! Il dubbio guidato dal controllo previene difetti che emergerebbero solo dopo o in clinica.",
+          expEn: "Great! Doubt guided by checking prevents defects that would surface only later or clinically.",
+          hintIt: "Pensa al controllo di margini, spessori e contatti prima della fase successiva.",
+          hintEn: "Think about checking margins, thickness, and contacts before the next step."
+        }
+      },
+      {
+        slideNumber: 7,
+        highlightKey: "orientamento",
+        tagIt: "SLIDE 7 · PARTE SOMMERSA: ORIENTAMENTO",
+        tagEn: "SLIDE 7 · SUBMERGED PART: ORIENTATION",
+        titleIt: "Orientamento: Riferimenti Chiari e Direzione del Lavoro",
+        titleEn: "Orientation: Clear Landmarks & Direction of Work",
+        subtitleIt: "L'orientamento significa sapere qual è la rotta: sia sui riferimenti anatomici e protesici sia nell'organizzazione del percorso.",
+        subtitleEn: "Orientation means knowing the course: both for anatomical/prosthetic landmarks and for organizing your study path.",
+        quoteIt: "«Senza orientamento si lavora a tentoni; con riferimenti chiari ogni gesto ha un senso preciso.»",
+        quoteEn: "“Without orientation you work by guesswork; with clear landmarks every move has a precise purpose.”",
+        cards: [
+          {
+            icon: "🧭",
+            headIt: "Riferimenti Protesici e Spaziali",
+            headEn: "Prosthetic & Spatial Landmarks",
+            bodyIt: "Asse d'inserzione, piani di riferimento, volumi anatomici e direzioni dei carichi masticatori orientano ogni scelta tecnica.",
+            bodyEn: "Path of insertion, reference planes, anatomical volumes, and masticatory load directions guide every technical choice."
+          },
+          {
+            icon: "🗺️",
+            headIt: "Orientarsi tra Lavoro, Casa e Scuola Serale",
+            headEn: "Navigating Work, Home & Evening School",
+            bodyIt: "Definire priorità settimanali e obiettivi realistici aiuta gli studenti delle classi serali a mantenere continuità.",
+            bodyEn: "Setting weekly priorities and realistic goals helps evening students maintain steady continuity."
+          }
+        ],
+        labIt: "3F–5F: Prima di modellare, fresare o stratificare, chiarisci sempre il riferimento e la sequenza operativa.",
+        labEn: "3F–5F: Before waxing, milling, or layering, always clarify the landmark and operating sequence.",
+        teacherPromptIt: "Chiedi: «Quali riferimenti ti orientano di più quando imposti un lavoro al banco o al CAD?»",
+        teacherPromptEn: "Ask: “Which landmarks orient you most when setting up a case at the bench or in CAD?”",
+        gate: {
+          gateNumber: 7,
+          qIt: "Che ruolo svolge l''Orientamento' nella parte sommersa dell'iceberg?",
+          qEn: "What role does 'Orientation' play in the submerged part of the iceberg?",
+          options: [
+            {
+              it: "Fornisce riferimenti, metodo e direzione chiara sia nelle scelte tecniche sia nell'organizzazione dello studio.",
+              en: "It provides landmarks, method, and clear direction both in technical choices and study organization."
+            },
+            {
+              it: "Serve solo a cambiare continuamente obiettivo senza un piano.",
+              en: "It only serves to constantly change goals without a plan."
+            },
+            {
+              it: "Elimina la necessità di seguire una sequenza ordinata di lavorazione.",
+              en: "It removes the need to follow an orderly working sequence."
+            }
+          ],
+          correctIndex: 0,
+          expIt: "Esatto! L'orientamento dà bussola e metodo a ogni fase del lavoro e dello studio.",
+          expEn: "Exact! Orientation provides compass and method for every stage of work and study.",
+          hintIt: "Pensa a cosa ti guida quando devi decidere il passo successivo in modo ordinato.",
+          hintEn: "Think about what guides you when deciding the next step in an orderly way."
+        }
+      },
+      {
+        slideNumber: 8,
+        highlightKey: "confronto",
+        tagIt: "SLIDE 8 · PARTE SOMMERSA: CONFRONTO",
+        tagEn: "SLIDE 8 · SUBMERGED PART: COMPARISON",
+        titleIt: "Confronto: Crescere Attraverso il Dialogo e il Riscontro",
+        titleEn: "Comparison: Growing Through Dialogue & Feedback",
+        subtitleIt: "Il confronto con modelli di riferimento, compagni di classe, docenti e clinici permette di affinare lo sguardo critico.",
+        subtitleEn: "Comparing with reference models, classmates, teachers, and clinicians helps refine your critical eye.",
+        quoteIt: "«Confrontarsi non significa competere per sminuire, ma misurarsi per crescere insieme.»",
+        quoteEn: "“Comparing does not mean competing to belittle, but measuring ourselves to grow together.”",
+        cards: [
+          {
+            icon: "⚖️",
+            headIt: "Confronto con Modelli e Parametri",
+            headEn: "Comparison with Models & Standards",
+            bodyIt: "Confrontare la propria realizzazione con morfologie corrette, spessori indicati e chiusure marginali aiuta a cogliere subito cosa migliorare.",
+            bodyEn: "Comparing your work with proper morphology, indicated thickness, and marginal fit helps spot what to improve right away."
+          },
+          {
+            icon: "👥",
+            headIt: "Confronto in Aula e con il Clinico",
+            headEn: "Classroom & Clinician Comparison",
+            bodyIt: "Nelle classi serali lo scambio tra chi ha esperienze diverse e il dialogo con il clinico costruiscono soluzioni più complete.",
+            bodyEn: "In evening classes, sharing experiences across peers and talking with the clinician build more complete solutions."
+          }
+        ],
+        labIt: "3F–5F: Il confronto costruttivo trasforma un'impressione personale in un riscontro tecnico condiviso.",
+        labEn: "3F–5F: Constructive comparison turns a personal impression into shared technical feedback.",
+        teacherPromptIt: "Stimola il confronto in aula: «Cosa impari guardando il lavoro di un compagno o confrontandoti col clinico?»",
+        teacherPromptEn: "Spark classroom discussion: “What do you learn by looking at a classmate's work or talking with the clinician?”",
+        gate: {
+          gateNumber: 8,
+          qIt: "Qual è il valore del 'Confronto' nella crescita di un odontotecnico?",
+          qEn: "What is the value of 'Comparison' in a dental technician's growth?",
+          options: [
+            {
+              it: "Permette di valutare oggettivamente il proprio lavoro rispetto a riferimenti e punti di vista diversi per migliorare.",
+              en: "It allows objective evaluation of your work against standards and different viewpoints in order to improve."
+            },
+            {
+              it: "Serve solo a scoraggiarsi se qualcuno ha maggiore esperienza.",
+              en: "It only serves to get discouraged if someone has more experience."
+            },
+            {
+              it: "Rende inutile qualsiasi verifica o scambio con altri.",
+              en: "It makes any check or exchange with others useless."
+            }
+          ],
+          correctIndex: 0,
+          expIt: "Perfetto! Il confronto costruttivo allena l'osservazione e aiuta a perfezionare la qualità.",
+          expEn: "Perfect! Constructive comparison trains observation and helps refine quality.",
+          hintIt: "Come ti aiuta confrontare un manufatto con i riferimenti tecnici o con il riscontro del clinico?",
+          hintEn: "How does comparing a restoration with technical standards or clinician feedback help you?"
+        }
+      },
+      {
+        slideNumber: 9,
+        highlightKey: "mentoring",
+        tagIt: "SLIDE 9 · PARTE SOMMERSA: MENTORING",
+        tagEn: "SLIDE 9 · SUBMERGED PART: MENTORING",
+        titleIt: "Mentoring: La Guida Esperta che Accelera l'Apprendimento",
+        titleEn: "Mentoring: Expert Guidance That Accelerates Learning",
+        subtitleIt: "Accogliere l'indicazione di chi ha già attraversato le difficoltà permette di evitare errori ricorrenti e acquisire metodo.",
+        subtitleEn: "Welcoming guidance from those who have already faced these challenges helps avoid recurring mistakes and build method.",
+        quoteIt: "«Il mentoring indica la traiettoria, ma il percorso resta nelle mani di chi lo compie.»",
+        quoteEn: "“Mentoring points out the trajectory, yet the journey remains in the hands of the one walking it.”",
+        cards: [
+          {
+            icon: "🧑‍🏫",
+            headIt: "Guida al Banco e Correzione Mirata",
+            headEn: "Bench Guidance & Targeted Feedback",
+            bodyIt: "Un'osservazione mirata su impugnatura, inclinazione, spessori o gestione dei materiali fa risparmiare tempo e previene difetti.",
+            bodyEn: "Targeted feedback on grip, angulation, thickness, or material handling saves time and prevents defects."
+          },
+          {
+            icon: "📝",
+            headIt: "Ascoltare e Mettere in Pratica",
+            headEn: "Listening & Putting Into Practice",
+            bodyIt: "Il mentoring funziona davvero quando trasformi i consigli ricevuti in esercizi concreti nelle prove successive.",
+            bodyEn: "Mentoring truly works when you turn received advice into concrete practice in upcoming trials."
+          }
+        ],
+        labIt: "3F–5F: Chiedere un riscontro preciso durante l'esercitazione trasforma la guida in competenza reale.",
+        labEn: "3F–5F: Asking for specific feedback during lab practice turns guidance into real competence.",
+        teacherPromptIt: "Chiedi: «Quale consiglio tecnico ricevuto in laboratorio ti ha aiutato di più a evitare un errore?»",
+        teacherPromptEn: "Ask: “Which technical tip received in the lab helped you most to avoid a mistake?”",
+        gate: {
+          gateNumber: 9,
+          qIt: "In che modo il 'Mentoring' sostiene la crescita dello studente in laboratorio?",
+          qEn: "How does 'Mentoring' support a student's growth in the laboratory?",
+          options: [
+            {
+              it: "Offrendo guida mirata, correzione tempestiva e metodo, mentre lo studente sviluppa la propria manualità.",
+              en: "By offering targeted guidance, timely correction, and method while the student develops hands-on skill."
+            },
+            {
+              it: "Sostituendo completamente lo studente in ogni fase del lavoro.",
+              en: "Completely replacing the student in every step of the work."
+            },
+            {
+              it: "Eliminando la necessità di fare pratica e attenzione.",
+              en: "Eliminating the need for practice and attention."
+            }
+          ],
+          correctIndex: 0,
+          expIt: "Eccellente! Hai completato tutti e 9 i Questionari Gate e sbloccato la Slide 10 finale!",
+          expEn: "Excellent! You have completed all 9 Gate Quizzes and unlocked the final Slide 10!",
+          hintIt: "Il mentore guida e corregge, ma chi esegue e interiorizza il gesto tecnico?",
+          hintEn: "The mentor guides and corrects, yet who performs and internalizes the technical action?"
+        }
+      },
+      {
+        slideNumber: 10,
+        highlightKey: "errori",
+        tagIt: "SLIDE 10 · PARTE SOMMERSA: ERRORI E CONCLUSIONE",
+        tagEn: "SLIDE 10 · SUBMERGED PART: ERRORS & CONCLUSION",
+        titleIt: "Errori: La Base Più Profonda per Diventare Solidi",
+        titleEn: "Errors: The Deepest Foundation for Becoming Solid",
+        subtitleIt: "In fondo all'iceberg ci sono gli 'Errori': analizzarli senza scoraggiarsi è ciò che costruisce competenza vera.",
+        subtitleEn: "At the bottom of the iceberg are 'Errors': analyzing them without discouragement is what builds true competence.",
+        quoteIt: "«Quello che non si vede è sempre il lavoro più importante.»",
+        quoteEn: "“What is not seen is always the most important work.”",
+        cards: [
+          {
+            icon: "🔍",
+            headIt: "Capire la Causa dell'Errore Tecnico",
+            headEn: "Understanding the Cause of a Technical Error",
+            bodyIt: "Un errore in cera, resina, fusione, sinterizzazione o stratificazione va letto come un segnale chiaro: indica quale parametro rivedere.",
+            bodyEn: "An error in wax, resin, casting, sintering, or layering should be read as a clear signal: it shows which parameter to review."
+          },
+          {
+            icon: "💬",
+            headIt: "Confronto Finale in Classe (3F–5F)",
+            headEn: "Final Class Discussion (3F–5F)",
+            bodyIt: "«Quale pilastro sommerso (Dubbi, Orientamento, Confronto, Mentoring, Errori) vuoi curare di più da oggi in laboratorio?»",
+            bodyEn: "“Which submerged pillar (Doubts, Orientation, Comparison, Mentoring, Errors) do you want to focus on most starting today in the lab?”"
+          }
+        ],
+        labIt: "Istituto Alfonso Casanova (Dirigente Prof.ssa Palmira Masillo • Prof. Vincenzo Dente): il lavoro invisibile di oggi è il successo di domani.",
+        labEn: "Istituto Alfonso Casanova (Principal Prof.ssa Palmira Masillo • Prof. Vincenzo Dente): today's unseen work is tomorrow's success.",
+        teacherPromptIt: "Chiusura lezione: lascia 3 minuti ai portavoce per condividere un impegno concreto per la prossima esercitazione.",
+        teacherPromptEn: "Lesson wrap-up: give spokespersons 3 minutes to share one concrete commitment for the next lab session.",
+        gate: null
+      }
+    ];
+
+    /**
+     * CAMBIO MODALITÀ LINGUA (Bilingue IT+EN / Solo IT / Only EN)
+     */
+    function setLanguageMode(mode) {
+      langMode = mode;
+      document.getElementById("langDual").classList.toggle("active", mode === "dual");
+      document.getElementById("langIt").classList.toggle("active", mode === "it");
+      document.getElementById("langEn").classList.toggle("active", mode === "en");
+
+      // Aggiorna testi fissi dell'interfaccia
+      document.getElementById("headerTitle").textContent = biInline(
+        "Quello che non si vede è sempre il lavoro più importante",
+        "What is unseen is always the most important work"
+      );
+      document.getElementById("fsLabel").textContent = biInline("Schermo Intero", "Fullscreen");
+      document.getElementById("prevLabel").textContent = biInline("Precedente", "Previous");
+
+      renderStage();
+    }
+
+    /**
+     * DISEGNO SVG INTERATTIVO DELL'ICEBERG CON EVIDENZIAZIONE DINAMICA PER SLIDE
+     */
+    function renderIcebergSVG(activeKey) {
+      const isTopActive = ["all", "successo", "opportunita", "promozione"].includes(activeKey);
+      const isBottomActive = ["all", "waterline", "dubbi", "orientamento", "confronto", "mentoring", "errori"].includes(activeKey);
+
+      const pillColor = (key, defaultColor = "#0f172a") =>
+        (activeKey === key) ? "#d97706" : defaultColor;
+
+      const subColor = (key) =>
+        (activeKey === key) ? "#fef08a" : "#ffffff";
+
+      return `
+        <div class="iceberg-wrapper iceberg-float">
+          <div class="iceberg-top-pill">
+            ${bi(
+              "“Quello che non si vede è sempre il lavoro più importante.”",
+              "“What is unseen is always the most important work.”",
+              "en-sub-dark"
+            )}
+          </div>
+
+          <svg viewBox="0 0 540 470" style="width: 100%; height: auto; display: block;">
+            <!-- Cielo (Parte Emersa) -->
+            <rect x="0" y="0" width="540" height="190" fill="#f0f9ff" rx="14" />
+            <!-- Mare (Parte Sommersa) -->
+            <rect x="0" y="190" width="540" height="280" fill="#0284c7" fill-opacity="0.28" rx="14" />
+
+            <!-- Punta Emersa dell'Iceberg -->
+            <polygon points="270,32 195,128 140,190 400,190 345,105"
+              fill="${isTopActive ? '#bae6fd' : '#e0f2fe'}"
+              stroke="#0369a1" stroke-width="4" stroke-linejoin="round" />
+            <polygon points="270,32 230,190 310,190"
+              fill="#7dd3fc" fill-opacity="0.65" stroke="#0369a1" stroke-width="3" stroke-linejoin="round" />
+
+            <!-- Massa Sommersa dell'Iceberg -->
+            <polygon points="108,190 142,285 198,360 270,445 330,340 375,372 425,265 445,190"
+              fill="${isBottomActive ? '#0284c7' : '#38bdf8'}"
+              stroke="#0c4a6e" stroke-width="4" stroke-linejoin="round" />
+            <polygon points="185,190 220,345 270,445 310,320 345,190"
+              fill="#0369a1" fill-opacity="0.58" stroke="#0c4a6e" stroke-width="3" stroke-linejoin="round" />
+
+            <!-- Linea dell'Acqua (Waterline) -->
+            <line x1="22" y1="190" x2="518" y2="190"
+              stroke="${activeKey === 'waterline' ? '#f59e0b' : '#0369a1'}"
+              stroke-width="${activeKey === 'waterline' ? '7' : '5'}" stroke-linecap="round" />
+
+            <!-- Onde Stratificate sulla Linea di Galleggiamento -->
+            <g class="wave-anim">
+              <path d="M 30 185 Q 65 178 100 185 T 170 185 T 240 185 T 310 185 T 380 185 T 450 185 T 510 185"
+                fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.75" />
+              <path d="M 40 196 Q 80 202 120 196 T 200 196 T 280 196 T 360 196 T 440 196 T 505 196"
+                fill="none" stroke="#bae6fd" stroke-width="2" stroke-opacity="0.65" />
+            </g>
+
+            <!-- Linea di Profondità Lavoro Invisibile -->
+            <line x1="270" y1="268" x2="270" y2="418"
+              stroke="#e0f2fe" stroke-width="1.6" stroke-dasharray="5 5" stroke-opacity="0.65" />
+
+            <!-- ETICHETTE PARTE EMERSA (Bilingui) -->
+            <text x="275" y="22" font-size="13" font-weight="900" fill="${pillColor('successo')}">
+              ${langMode === 'en' ? 'SUCCESS' : (langMode === 'it' ? 'SUCCESSO' : 'SUCCESSO / SUCCESS')}
+            </text>
+
+            <text x="22" y="76" font-size="12" font-weight="900" fill="${pillColor('opportunita')}">
+              ${langMode === 'en' ? 'NEW' : 'NUOVE'}
+            </text>
+            <text x="22" y="92" font-size="12" font-weight="900" fill="${pillColor('opportunita')}">
+              ${langMode === 'en' ? 'OPPORTUNITIES' : 'OPPORTUNITÀ'}
+            </text>
+            ${langMode === 'dual' ? `<text x="22" y="107" font-size="10.5" font-weight="700" font-style="italic" fill="#0369a1">New Opportunities</text>` : ''}
+
+            <text x="372" y="122" font-size="12" font-weight="900" fill="${pillColor('promozione')}">
+              ${langMode === 'en' ? 'PROMOTION' : 'PROMOZIONE'}
+            </text>
+            ${langMode === 'dual' ? `<text x="372" y="137" font-size="10.5" font-weight="700" font-style="italic" fill="#0369a1">Promotion</text>` : ''}
+
+            <!-- ETICHETTE PARTE SOMMERSA (Bilingui) -->
+            <text x="292" y="218" font-size="13.5" font-weight="900" fill="${subColor('orientamento')}">
+              ${langMode === 'en' ? 'Orientation' : 'Orientamento'}
+            </text>
+            ${langMode === 'dual' ? `<text x="292" y="233" font-size="11" font-weight="700" font-style="italic" fill="#e0f2fe">Orientation / Guidance</text>` : ''}
+
+            <text x="172" y="246" font-size="14" font-weight="900" fill="${subColor('dubbi')}">
+              ${langMode === 'en' ? 'Doubts' : 'Dubbi'}
+            </text>
+            ${langMode === 'dual' ? `<text x="172" y="261" font-size="11" font-weight="700" font-style="italic" fill="#e0f2fe">Doubts</text>` : ''}
+
+            <text x="26" y="314" font-size="13.5" font-weight="900" fill="${pillColor('confronto', '#0f172a')}">
+              ${langMode === 'en' ? 'Comparison' : 'Confronto'}
+            </text>
+            ${langMode === 'dual' ? `<text x="26" y="329" font-size="11" font-weight="700" font-style="italic" fill="#0c4a6e">Peer Comparison</text>` : ''}
+
+            <text x="382" y="366" font-size="13.5" font-weight="900" fill="${pillColor('mentoring', '#0f172a')}">
+              Mentoring
+            </text>
+            ${langMode === 'dual' ? `<text x="382" y="381" font-size="11" font-weight="700" font-style="italic" fill="#0c4a6e">Guided Practice</text>` : ''}
+
+            <text x="292" y="446" font-size="14.5" font-weight="900" fill="${pillColor('errori', '#0f172a')}">
+              ${langMode === 'en' ? 'Errors' : 'Errori'}
+            </text>
+            ${langMode === 'dual' ? `<text x="292" y="461" font-size="11" font-weight="700" font-style="italic" fill="#0c4a6e">Errors / Mistakes</text>` : ''}
+          </svg>
+
+          <div class="iceberg-footer-pills">
+            <span>${biInline("10% Visibile", "10% Visible")}</span>
+            <span>${biInline("90% Lavoro Invisibile", "90% Unseen Work")}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * CASSETTO NOTE DOCENTE PER DISCUSSIONE IN AULA
+     */
+    function toggleTeacherDrawer() {
+      const drawer = document.getElementById("teacherDrawer");
+      const isOpen = drawer.classList.toggle("open");
+      if (isOpen) {
+        renderTeacherDrawerContent();
+      }
+    }
+
+    function renderTeacherDrawerContent() {
+      const slide = lessonData[currentSlideIndex];
+      const container = document.getElementById("teacherDrawerContent");
+      document.getElementById("teacherDrawerTag").textContent = biInline(
+        `NOTE DOCENTE · SLIDE ${slide.slideNumber} DI 10`,
+        `TEACHER NOTES · SLIDE ${slide.slideNumber} OF 10`
+      );
+
+      container.innerHTML = `
+        <div class="teacher-section">
+          <div class="teacher-section-title">
+            ${biInline("Spunto di Discussione alla LIM (3F / 4F / 5F)", "IWB Discussion Prompt (3F / 4F / 5F)")}
+          </div>
+          <div class="teacher-section-body">
+            ${bi(slide.teacherPromptIt, slide.teacherPromptEn, "en-sub-light")}
+          </div>
+        </div>
+        <div class="teacher-section">
+          <div class="teacher-section-title">
+            ${biInline("Focus Tecnico di Laboratorio", "Lab Technical Focus")}
+          </div>
+          <div class="teacher-section-body">
+            ${bi(slide.labIt, slide.labEn, "en-sub-light")}
+          </div>
+        </div>
+        ${slide.gate ? `
+          <div class="teacher-section">
+            <div class="teacher-section-title">
+              ${biInline(`Gate ${slide.gate.gateNumber} · Risposta Corretta: Opzione ${["A", "B", "C", "D"][slide.gate.correctIndex]}`, `Gate ${slide.gate.gateNumber} · Correct Answer: Option ${["A", "B", "C", "D"][slide.gate.correctIndex]}`)}
+            </div>
+            <div class="teacher-section-body">
+              ${bi(slide.gate.expIt, slide.gate.expEn, "en-sub-light")}
+            </div>
+          </div>
+        ` : ""}
+      `;
+    }
+
+    /**
+     * RENDERING PRINCIPALE DELLO STAGE (SLIDE O GATE)
+     */
+    function renderStage() {
+      if (document.getElementById("teacherDrawer").classList.contains("open")) {
+        renderTeacherDrawerContent();
+      }
+      const stage = document.getElementById("stageArea");
+      const slide = lessonData[currentSlideIndex];
+
+      // Aggiorna barra progresso e badge superiore
+      const pct = ((currentSlideIndex + 1) / lessonData.length) * 100;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = `${slide.slideNumber} / ${lessonData.length}`;
+
+      const badge = document.getElementById("phaseBadge");
+      if (isGateView) {
+        badge.textContent = `GATE ${slide.gate.gateNumber} / 9`;
+        badge.classList.add("gate-mode");
+      } else {
+        badge.textContent = slide.slideNumber === 10
+          ? biInline("SINTESI FINALE", "FINAL SUMMARY")
+          : `SLIDE ${slide.slideNumber}`;
+        badge.classList.remove("gate-mode");
+      }
+
+      if (!isGateView) {
+        // --- VISTA SLIDE DI CONTENUTO ---
+        const isLastSlide = currentSlideIndex === lessonData.length - 1;
+        const alreadyUnlockedNext = unlockedSlideMax > currentSlideIndex;
+
+        stage.innerHTML = `
+          <section class="slide-card animate-slide">
+            <div class="slide-header-row">
+              <span class="category-tag">
+                <span>🧊</span>
+                <span>${biInline(slide.tagIt, slide.tagEn)}</span>
+              </span>
+
+              ${alreadyUnlockedNext && !isLastSlide ? `
+                <span class="unlocked-pill">
+                  <span>✓</span>
+                  <span>${biInline(`Gate ${slide.gate.gateNumber} Superato`, `Gate ${slide.gate.gateNumber} Passed`)}</span>
+                </span>
+              ` : ""}
+            </div>
+
+            <h2 class="slide-title">${bi(slide.titleIt, slide.titleEn)}</h2>
+            <p class="slide-subtitle">${bi(slide.subtitleIt, slide.subtitleEn, "en-sub-dark")}</p>
+
+            <div class="slide-grid">
+              <div>
+                <!-- Citazione Bilingue -->
+                <blockquote class="quote-box">
+                  <div class="quote-text">
+                    ${bi(slide.quoteIt, slide.quoteEn, "en-sub-light")}
+                  </div>
+                </blockquote>
+
+                <!-- Due Schede Concetto -->
+                <div class="cards-grid">
+                  ${slide.cards.map(c => `
+                    <article class="concept-card">
+                      <div class="concept-icon">${c.icon}</div>
+                      <h3 class="concept-heading">${bi(c.headIt, c.headEn)}</h3>
+                      <p class="concept-body">${bi(c.bodyIt, c.bodyEn, "en-sub-dark")}</p>
+                    </article>
+                  `).join("")}
+                </div>
+
+                <!-- Box Focus Laboratorio Odontotecnico -->
+                <div class="lab-focus-box">
+                  <div class="lab-badge-icon">🦷</div>
+                  <div>
+                    <div class="lab-focus-label">
+                      ${biInline("Laboratorio Odontotecnico · Istituto A. Casanova", "Dental Technician Lab · Istituto A. Casanova")}
+                    </div>
+                    <div class="lab-focus-text">
+                      ${bi(slide.labIt, slide.labEn, "en-sub-dark")}
+                    </div>
+                  </div>
+                </div>
+
+                ${isLastSlide ? renderFinalSummaryBox() : ""}
+              </div>
+
+              <div>
+                ${renderIcebergSVG(slide.highlightKey)}
+              </div>
+            </div>
+          </section>
+        `;
+      } else {
+        // --- VISTA QUESTIONARIO GATE BLOCCANTE ---
+        const gate = slide.gate;
+        const alreadyPassed = unlockedSlideMax > currentSlideIndex;
+
+        if (alreadyPassed && !gateSolvedCurrent && selectedOptionIndex === null) {
+          selectedOptionIndex = gate.correctIndex;
+          gateSolvedCurrent = true;
+        }
+
+        const letters = ["A", "B", "C", "D"];
+
+        stage.innerHTML = `
+          <section class="gate-card animate-slide">
+            <div class="gate-header">
+              <div style="display: flex; align-items: center; gap: 14px;">
+                <div class="gate-lock-icon">${gateSolvedCurrent ? "🔓" : "🔒"}</div>
+                <div>
+                  <div style="font-size: 0.82rem; font-weight: 900; color: #b45309; text-transform: uppercase; letter-spacing: 0.04em;">
+                    ${biInline(`Questionario Gate ${gate.gateNumber} di 9`, `Gate Quiz ${gate.gateNumber} of 9`)}
+                  </div>
+                  <h2 style="font-size: 1.25rem; font-weight: 900; color: var(--slate-900);">
+                    ${biInline(
+                      `Rispondi per sbloccare la Slide ${slide.slideNumber + 1}`,
+                      `Answer correctly to unlock Slide ${slide.slideNumber + 1}`
+                    )}
+                  </h2>
+                </div>
+              </div>
+
+              <span class="category-tag">
+                ${biInline(`Verifica Slide ${slide.slideNumber}`, `Slide ${slide.slideNumber} Check`)}
+              </span>
+            </div>
+
+            <!-- Domanda Bilingue -->
+            <div class="gate-question-box">
+              <div class="gate-question-text">
+                ${bi(gate.qIt, gate.qEn, "en-sub-light")}
+              </div>
+            </div>
+
+            <!-- Opzioni di Risposta -->
+            <div class="options-list">
+              ${gate.options.map((opt, idx) => {
+                let stateClass = "";
+                let mark = "";
+                if (selectedOptionIndex === idx) {
+                  if (idx === gate.correctIndex) {
+                    stateClass = "correct";
+                    mark = `<span style="margin-left:auto; font-size:1.5rem; font-weight:900; color:#059669;">✓</span>`;
+                  } else {
+                    stateClass = "wrong";
+                    mark = `<span style="margin-left:auto; font-size:1.5rem; font-weight:900; color:#e11d48;">✕</span>`;
+                  }
+                }
+
+                return `
+                  <button class="option-btn ${stateClass}" onclick="selectGateOption(${idx})">
+                    <span class="option-letter">${letters[idx]}</span>
+                    <span class="option-text">${bi(opt.it, opt.en, "en-sub-dark")}</span>
+                    ${mark}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- Area Feedback Immediato -->
+            ${renderGateFeedback(gate)}
+          </section>
+        `;
+      }
+
+      updateNavigationUI();
+    }
+
+    /**
+     * FEEDBACK DEL QUESTIONARIO GATE
+     */
+    function renderGateFeedback(gate) {
+      if (selectedOptionIndex === null) {
+        return `
+          <div class="feedback-neutral">
+            <span style="font-size: 1.4rem;">👆</span>
+            <div>
+              ${bi(
+                "Tocca la risposta corretta sulla LIM insieme alla classe per sbloccare la prossima slide.",
+                "Tap the correct answer on the IWB with the class to unlock the next slide.",
+                "en-sub-dark"
+              )}
+            </div>
+          </div>
+        `;
+      }
+
+      if (selectedOptionIndex === gate.correctIndex) {
+        return `
+          <div class="feedback-success">
+            <div style="flex: 1; min-width: 240px;">
+              <div style="font-size: 1.15rem; font-weight: 900; color: var(--emerald-700); margin-bottom: 4px;">
+                ✓ ${biInline("Risposta Corretta!", "Correct Answer!")}
+              </div>
+              <div style="font-size: 0.98rem; font-weight: 700; color: var(--slate-900);">
+                ${bi(gate.expIt, gate.expEn, "en-sub-dark")}
+              </div>
+            </div>
+            <button class="unlock-cta-btn" onclick="unlockAndAdvance()">
+              ${biInline(`Sblocca Slide ${currentSlideIndex + 2}`, `Unlock Slide ${currentSlideIndex + 2}`)} →
+            </button>
+          </div>
+        `;
+      } else {
+        return `
+          <div class="feedback-error">
+            <span style="font-size: 1.5rem;">💡</span>
+            <div>
+              <div style="font-size: 1.1rem; font-weight: 900; color: var(--rose-700); margin-bottom: 4px;">
+                ${biInline("Risposta non corretta — Riprova!", "Incorrect Answer — Try Again!")}
+              </div>
+              <div style="font-size: 0.96rem; font-weight: 700; color: var(--slate-900);">
+                <strong>${biInline("Suggerimento", "Hint")}:</strong> ${bi(gate.hintIt, gate.hintEn, "en-sub-dark")}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * BOX RIEPILOGO FINALE SU SLIDE 10
+     */
+    function renderFinalSummaryBox() {
+      const totalWrong = Object.values(gateAttempts).reduce((sum, count) => sum + Math.max(0, count - 1), 0);
+      const firstTry = Math.max(0, 9 - totalWrong);
+
+      return `
+        <div class="summary-banner">
+          <div>
+            <div style="font-size: 1.12rem; font-weight: 900;">
+              🏆 ${biInline("Percorso Completato con Successo!", "Lesson Successfully Completed!")}
+            </div>
+            <div style="font-size: 0.9rem; opacity: 0.95; margin-top: 2px;">
+              ${biInline(
+                `Tutti i 9 Gate superati • Risposte esatte al primo tentativo: ${firstTry}/9`,
+                `All 9 Gates passed • First-attempt correct answers: ${firstTry}/9`
+              )}
+            </div>
+          </div>
+          <button class="reset-btn" onclick="resetLesson()">
+            ↻ ${biInline("Ricomincia Lezione", "Restart Lesson")}
+          </button>
+        </div>
+      `;
+    }
+
+    /**
+     * GESTIONE RISPOSTA GATE
+     */
+    function selectGateOption(idx) {
+      const slide = lessonData[currentSlideIndex];
+      const gateNum = slide.gate.gateNumber;
+
+      if (!gateSolvedCurrent) {
+        gateAttempts[gateNum] = (gateAttempts[gateNum] || 0) + 1;
+      }
+
+      selectedOptionIndex = idx;
+
+      if (idx === slide.gate.correctIndex) {
+        gateSolvedCurrent = true;
+        if (unlockedSlideMax < currentSlideIndex + 1) {
+          unlockedSlideMax = currentSlideIndex + 1;
+        }
+      }
+
+      renderStage();
+    }
+
+    /**
+     * SBLOCCO E PASSAGGIO ALLA SLIDE SUCCESSIVA
+     */
+    function unlockAndAdvance() {
+      if (!gateSolvedCurrent && unlockedSlideMax <= currentSlideIndex) {
+        showToast(biInline(
+          "Supera prima il Questionario Gate per sbloccare la prossima slide!",
+          "Pass the Gate Quiz first to unlock the next slide!"
+        ));
+        return;
+      }
+      if (currentSlideIndex < lessonData.length - 1) {
+        currentSlideIndex++;
+        isGateView = false;
+        selectedOptionIndex = null;
+        gateSolvedCurrent = false;
+        renderStage();
+      }
+    }
+
+    /**
+     * NAVIGAZIONE INDIETRO
+     */
+    function goBack() {
+      if (isGateView) {
+        isGateView = false;
+        selectedOptionIndex = null;
+        gateSolvedCurrent = false;
+        renderStage();
+      } else if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        isGateView = true;
+        selectedOptionIndex = lessonData[currentSlideIndex].gate.correctIndex;
+        gateSolvedCurrent = true;
+        renderStage();
+      }
+    }
+
+    /**
+     * NAVIGAZIONE AVANTI
+     */
+    function goForward() {
+      const isLast = currentSlideIndex === lessonData.length - 1;
+      if (!isGateView) {
+        if (isLast) return;
+        isGateView = true;
+        if (unlockedSlideMax > currentSlideIndex) {
+          selectedOptionIndex = lessonData[currentSlideIndex].gate.correctIndex;
+          gateSolvedCurrent = true;
+        } else {
+          selectedOptionIndex = null;
+          gateSolvedCurrent = false;
+        }
+        renderStage();
+      } else {
+        if (gateSolvedCurrent || unlockedSlideMax > currentSlideIndex) {
+          unlockAndAdvance();
+        } else {
+          showToast(biInline(
+            "Rispondi correttamente alla domanda per sbloccare la slide successiva!",
+            "Answer the question correctly to unlock the next slide!"
+          ));
+        }
+      }
+    }
+
+    /**
+     * SALTO RAPIDO AI PALLINI GIÀ SBLOCCATI
+     */
+    function jumpToSlide(idx) {
+      if (idx <= unlockedSlideMax) {
+        currentSlideIndex = idx;
+        isGateView = false;
+        selectedOptionIndex = null;
+        gateSolvedCurrent = false;
+        renderStage();
+      } else {
+        showToast(biInline(
+          `Slide ${idx + 1} bloccata! Supera prima i Questionari Gate precedenti.`,
+          `Slide ${idx + 1} is locked! Pass the previous Gate Quizzes first.`
+        ));
+      }
+    }
+
+    /**
+     * AGGIORNA PULSANTI BARRA INFERIORE
+     */
+    function updateNavigationUI() {
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const nextLabel = document.getElementById("nextLabel");
+      const dotsContainer = document.getElementById("stepDots");
+
+      prevBtn.disabled = (currentSlideIndex === 0 && !isGateView);
+
+      const isLast = currentSlideIndex === lessonData.length - 1;
+      const alreadyUnlockedNext = unlockedSlideMax > currentSlideIndex;
+
+      if (isLast && !isGateView) {
+        nextBtn.disabled = true;
+        nextLabel.textContent = biInline("Lezione Completata", "Lesson Completed");
+      } else if (!isGateView) {
+        nextBtn.disabled = false;
+        nextLabel.textContent = alreadyUnlockedNext
+          ? biInline(`Rivedi Gate ${currentSlideIndex + 1}`, `Review Gate ${currentSlideIndex + 1}`)
+          : biInline(`Questionario Gate ${currentSlideIndex + 1}`, `Gate Quiz ${currentSlideIndex + 1}`);
+      } else {
+        const canProceed = gateSolvedCurrent || alreadyUnlockedNext;
+        nextBtn.disabled = !canProceed;
+        nextLabel.textContent = biInline(`Slide ${currentSlideIndex + 2}`, `Slide ${currentSlideIndex + 2}`);
+      }
+
+      dotsContainer.innerHTML = lessonData.map((s, idx) => {
+        const isActive = idx === currentSlideIndex;
+        const isUnlocked = idx <= unlockedSlideMax;
+        let cls = "step-dot";
+        if (isActive) cls += " active";
+        else if (isUnlocked) cls += " unlocked";
+
+        return `
+          <button class="${cls}" onclick="jumpToSlide(${idx})" title="Slide ${idx + 1}">
+            ${isUnlocked ? idx + 1 : "🔒"}
+          </button>
+        `;
+      }).join("");
+    }
+
+    /**
+     * SCHERMO INTERO PER LIM
+     */
+    function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().then(() => {
+            document.getElementById("fsIcon").textContent = "🗗";
+          }).catch(() => {
+            showToast(biInline(
+              "Premi F11 sulla tastiera della LIM per attivare lo schermo intero.",
+              "Press F11 on the IWB keyboard to toggle fullscreen."
+            ));
+          });
+        } else {
+          document.exitFullscreen().then(() => {
+            document.getElementById("fsIcon").textContent = "⛶";
+          });
+        }
+      } catch (err) {
+        showToast(biInline("Usa il tasto F11 per lo schermo intero.", "Use the F11 key for fullscreen."));
+      }
+    }
+
+    /**
+     * RESET LEZIONE
+     */
+    function resetLesson() {
+      currentSlideIndex = 0;
+      isGateView = false;
+      unlockedSlideMax = 0;
+      gateAttempts = {};
+      selectedOptionIndex = null;
+      gateSolvedCurrent = false;
+      renderStage();
+      showToast(biInline("Lezione azzerata!", "Lesson reset!"));
+    }
+
+    /**
+     * TOAST NON BLOCCANTE
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const box = document.getElementById("toastBox");
+      box.textContent = message;
+      box.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove("visible");
+      }, 3200);
+    }
+
+    // Avvio al caricamento
+    window.addEventListener("DOMContentLoaded", () => {
+      renderStage();
+    });
+  </script>
+</body>
+</html>
