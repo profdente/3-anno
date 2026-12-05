@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0b3963" />
+  <title>Autovalutazione Pre-Laboratorio – Odontotecnico (3F, 4F, 5F)</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #0b3963;
+      --primary-light: #e8f1fa;
+      --accent: #0d9488;
+      --accent-light: #e6f7f5;
+      --iceberg-blue: #0284c7;
+      --iceberg-bg: #f0f9ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger-bg: #fef2f2;
+      --danger-text: #b91c1c;
+      --warn-bg: #fffbeb;
+      --warn-text: #b45309;
+      --ok-bg: #eff6ff;
+      --ok-text: #1d4ed8;
+      --great-bg: #ecfdf5;
+      --great-text: #047857;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 16px;
+      padding-bottom: 84px; /* Spazio per la barra fissa in basso su mobile */
+    }
+
+    .app-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Header compatto mobile-first */
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #1463a8 100%);
+      color: #ffffff;
+      padding: 20px 18px;
+    }
+
+    .header h1 {
+      margin: 0 0 6px 0;
+      font-size: 1.32rem;
+      line-height: 1.25;
+    }
+
+    .header p {
+      margin: 2px 0;
+      font-size: 0.9rem;
+      opacity: 0.95;
+    }
+
+    .header-meta {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .main-content {
+      padding: 16px 14px;
+    }
+
+    /* Card generica */
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-title {
+      margin: 0 0 12px 0;
+      font-size: 1.12rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Input Dati Studente */
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px; /* Evita zoom automatico su iOS/Android */
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.14);
+    }
+
+    /* Selettore Classe Grande Touch */
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .class-btn {
+      padding: 13px 8px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .class-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 76, 129, 0.25);
+    }
+
+    /* Pillole Moduli */
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--accent-light);
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+    }
+
+    .pill.ice {
+      background: var(--iceberg-bg);
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+
+    .pill.off {
+      background: #f1f5f9;
+      color: #94a3b8;
+      border-color: #e2e8f0;
+      text-decoration: line-through;
+    }
+
+    /* Sezione Iceberg Mobile */
+    .iceberg-card {
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 1.5px solid #7dd3fc;
+    }
+
+    .iceberg-svg-wrap {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #bae6fd;
+      text-align: center;
+    }
+
+    .ice-box-tip {
+      background: #ffffff;
+      border-left: 4px solid #38bdf8;
+      border-radius: 8px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+    }
+
+    .ice-box-tip strong {
+      color: #0284c7;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .ice-box-base {
+      background: #0c4a6e;
+      color: #ffffff;
+      border-left: 4px solid #38bdf8;
+      border-radius: 8px;
+      padding: 12px 13px;
+      font-size: 0.94rem;
+    }
+
+    .ice-box-base strong {
+      color: #7dd3fc;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Legenda compatta */
+    .legend-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .legend-row {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 11px;
+    }
+
+    .legend-row strong {
+      color: var(--primary);
+    }
+
+    /* Intestazione Sezione Criteri */
+    .section-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 20px 0 10px 0;
+      padding: 0 4px;
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    /* Card singolo indicatore (ottimizzata per schermo smartphone, zero scroll orizzontale) */
+    .criterion-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .criterion-card.answered {
+      border-left: 5px solid var(--primary);
+    }
+
+    .crit-name {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .crit-desc {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .score-btn {
+      padding: 11px 4px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+
+    .score-btn .num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .score-btn .lbl {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .score-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 3px 8px rgba(15, 76, 129, 0.28);
+    }
+
+    .score-btn.selected .num,
+    .score-btn.selected .lbl {
+      color: #ffffff;
+    }
+
+    /* Avviso 3F */
+    .notice-3f {
+      display: none;
+      background: #ffffff;
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    /* Domande aperte */
+    .reflection-item {
+      margin-bottom: 14px;
+    }
+
+    .reflection-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .reflection-item label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .reflection-item textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    /* Riepilogo finale */
+    .summary-card {
+      border: 2px solid var(--primary);
+      background: #f8fafc;
+    }
+
+    .score-big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .level-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .level-1 { background: var(--danger-bg); color: var(--danger-text); border: 1px solid #fecaca; }
+    .level-2 { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #fde68a; }
+    .level-3 { background: var(--ok-bg); color: var(--ok-text); border: 1px solid #bfdbfe; }
+    .level-4 { background: var(--great-bg); color: var(--great-text); border: 1px solid #a7f3d0; }
+
+    /* Barra fissa in basso per smartphone */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.1);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 100;
+    }
+
+    .bottom-score {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .bottom-score span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .bottom-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-share {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-print {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    @media print {
+      body { background: #fff; padding-bottom: 0; }
+      .bottom-bar { display: none !important; }
+      .card, .criterion-card { box-shadow: none; break-inside: avoid; }
+      .header, .ice-box-base, .score-btn.selected {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Intestazione -->
+    <header class="header">
+      <h1>Autovalutazione Pre-Laboratorio</h1>
+      <p><strong>I.S.I.S. "Alfonso Casanova" – Napoli</strong></p>
+      <p>Odontotecnico Corso Serale (Classi 3F, 4F, 5F) · Esercitazioni di Laboratorio</p>
+      <div class="header-meta">
+        <span>Docente: <strong>Prof. Vincenzo Dente</strong></span>
+        <span>D.S.: Prof.ssa Palmira Masillo</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Dati Studente -->
+      <section class="card">
+        <div class="field">
+          <label for="studentName">Cognome e Nome Studente</label>
+          <input type="text" id="studentName" placeholder="Es. Mario Rossi" />
+        </div>
+
+        <div class="field">
+          <label>Seleziona la tua Classe</label>
+          <div class="class-grid">
+            <button type="button" class="class-btn" data-class="3F" onclick="selectClass('3F')">3F</button>
+            <button type="button" class="class-btn active" data-class="4F" onclick="selectClass('4F')">4F</button>
+            <button type="button" class="class-btn" data-class="5F" onclick="selectClass('5F')">5F</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="evalDate">Data</label>
+          <input type="date" id="evalDate" />
+        </div>
+
+        <div class="field">
+          <label>Moduli Inclusi nella Scheda</label>
+          <div class="pills">
+            <span class="pill ice">✓ Iceberg</span>
+            <span class="pill">✓ Sicurezza</span>
+            <span class="pill" id="pillGnat">✓ Gnatologia &amp; Biomeccanica</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lezione sul Significato dell'Iceberg -->
+      <section class="card iceberg-card">
+        <h2 class="card-title" style="color: #0c4a6e;">
+          <span>Il Significato dell'Iceberg</span>
+          <span class="tag" style="background:#0284c7;">3F · 4F · 5F</span>
+        </h2>
+
+        <div class="iceberg-svg-wrap">
+          <svg viewBox="0 0 260 175" width="100%" height="165" aria-label="Schema dell'Iceberg">
+            <defs>
+              <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.6" />
+                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.25" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="260" height="58" fill="#f8fafc" rx="6" />
+            <polygon points="130,10 96,58 164,58" fill="#ffffff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="130" y="46" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0369a1">MANUFATTO</text>
+            <line x1="8" y1="58" x2="252" y2="58" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5,3" />
+            <rect x="0" y="58" width="260" height="117" fill="url(#sea)" rx="6" />
+            <polygon points="96,58 164,58 212,116 180,164 80,164 48,116" fill="#0c4a6e" stroke="#0369a1" stroke-width="2" />
+            <text x="130" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7dd3fc">SICUREZZA &amp; METODO</text>
+            <text x="130" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">GNATOLOGIA &amp; BIOMECCANICA</text>
+            <text x="130" y="128" text-anchor="middle" font-size="10" font-weight="600" fill="#bae6fd">RIGORE &amp; CONSAPEVOLEZZA</text>
+            <text x="130" y="148" text-anchor="middle" font-size="9.5" font-weight="600" fill="#e0f2fe">(La base invisibile che sostiene tutto)</text>
+          </svg>
+        </div>
+
+        <div class="ice-box-tip">
+          <strong>La Punta Emersa (Manualità e Manufatto)</strong>
+          È ciò che si vede dall'esterno: l'esecuzione al banco e il risultato estetico finale.
+        </div>
+
+        <div class="ice-box-base">
+          <strong>La Massa Sommersa (Conoscenze, Sicurezza e Metodo)</strong>
+          È la parte più grande che regge tutto: DPI e prevenzione, anatomia, gnatologia, biomeccanica, disciplina e capacità di autovalutarsi prima di iniziare la pratica.
+        </div>
+      </section>
+
+      <!-- Legenda Punteggi -->
+      <section class="card">
+        <h2 class="card-title">Come Valutarti (Scala 1 – 4)</h2>
+        <div class="legend-list">
+          <div class="legend-row"><strong>1 – Iniziale:</strong> Ho ancora dubbi; devo ripassare prima di andare al banco.</div>
+          <div class="legend-row"><strong>2 – Base:</strong> Conosco le regole generali, ma mi serve la guida del docente.</div>
+          <div class="legend-row"><strong>3 – Intermedio:</strong> Padronanza chiara; sono pronto per il laboratorio.</div>
+          <div class="legend-row"><strong>4 – Avanzato:</strong> Piena consapevolezza tecnica e collegamento teoria-pratica.</div>
+        </div>
+      </section>
+
+      <!-- SEZIONE 1: ICEBERG -->
+      <div class="section-banner">
+        <h2>1. Metodo e Significato dell'Iceberg</h2>
+        <span class="tag" style="background:#0284c7;">3F · 4F · 5F</span>
+      </div>
+
+      <div class="criterion-card" data-row="i1">
+        <div class="crit-name">Rapporto tra Teoria e Manualità</div>
+        <div class="crit-desc">Ho compreso che il manufatto protesico (punta dell'iceberg) dipende dalla solidità delle basi scientifiche, normative e progettuali (parte sommersa) e non dalla semplice abilità manuale.</div>
+        <div class="score-row">
+          <button type="button" class="score-btn" onclick="setScore(this, 1)"><span class="num">1</span><span class="lbl">Iniziale</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 2)"><span class="num">2</span><span class="lbl">Base</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 3)"><span class="num">3</span><span class="lbl">Intermedio</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 4)"><span class="num">4</span><span class="lbl">Avanzato</span></button>
+        </div>
+      </div>
+
+      <div class="criterion-card" data-row="i2">
+        <div class="crit-name">Metodo di Lavoro e Responsabilità</div>
+        <div class="crit-desc">Riconosco l'importanza di curare i dettagli invisibili (preparazione, precisione, rigore) e usare l'autovalutazione per individuare le mie lacune prima di iniziare al banco.</div>
+        <div class="score-row">
+          <button type="button" class="score-btn" onclick="setScore(this, 1)"><span class="num">1</span><span class="lbl">Iniziale</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 2)"><span class="num">2</span><span class="lbl">Base</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 3)"><span class="num">3</span><span class="lbl">Intermedio</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 4)"><span class="num">4</span><span class="lbl">Avanzato</span></button>
+        </div>
+      </div>
+
+      <!-- SEZIONE 2: SICUREZZA -->
+      <div class="section-banner">
+        <h2>2. Modulo Sicurezza in Laboratorio</h2>
+        <span class="tag">3F · 4F · 5F</span>
+      </div>
+
+      <div class="criterion-card" data-row="s1">
+        <div class="crit-name">Prevenzione e DPI specifici</div>
+        <div class="crit-desc">Riconosco i rischi chimici, fisici, meccanici e biologici del laboratorio e so scegliere i DPI idonei (camice, occhiali/visiera, mascherina FFP2/FFP3, guanti) per ogni lavorazione.</div>
+        <div class="score-row">
+          <button type="button" class="score-btn" onclick="setScore(this, 1)"><span class="num">1</span><span class="lbl">Iniziale</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 2)"><span class="num">2</span><span class="lbl">Base</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 3)"><span class="num">3</span><span class="lbl">Intermedio</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 4)"><span class="num">4</span><span class="lbl">Avanzato</span></button>
+        </div>
+      </div>
+
+      <div class="criterion-card" data-row="s2">
+        <div class="crit-name">Postazione, Impianti e Aspirazione</div>
+        <div class="crit-desc">Conosco il funzionamento e la gestione sicura di aspirazione localizzata, cappe, micromotori, bruciatori/fiamma libera e impianti elettrici/pneumatici prima dell'accensione.</div>
+        <div class="score-row">
+          <button type="button" class="score-btn" onclick="setScore(this, 1)"><span class="num">1</span><span class="lbl">Iniziale</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 2)"><span class="num">2</span><span class="lbl">Base</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 3)"><span class="num">3</span><span class="lbl">Intermedio</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 4)"><span class="num">4</span><span class="lbl">Avanzato</span></button>
+        </div>
+      </div>
+
+      <div class="criterion-card" data-row="s3">
+        <div class="crit-name">Sostanze, Schede SDS e Smaltimento</div>
+        <div class="crit-desc">So leggere pittogrammi di pericolo, frasi H/P e schede di sicurezza di monomeri, gessi, rivestimenti, acidi e leghe, distinguendo la raccolta dei rifiuti speciali.</div>
+        <div class="score-row">
+          <button type="button" class="score-btn" onclick="setScore(this, 1)"><span class="num">1</span><span class="lbl">Iniziale</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 2)"><span class="num">2</span><span class="lbl">Base</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 3)"><span class="num">3</span><span class="lbl">Intermedio</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 4)"><span class="num">4</span><span class="lbl">Avanzato</span></button>
+        </div>
+      </div>
+
+      <div class="criterion-card" data-row="s4">
+        <div class="crit-name">Ergonomia e Comportamento</div>
+        <div class="crit-desc">Conosco le posture corrette al banco, le regole di ordine/decontaminazione e le procedure di emergenza (estintori, lavaggio oculare, vie di fuga) nella fascia serale.</div>
+        <div class="score-row">
+          <button type="button" class="score-btn" onclick="setScore(this, 1)"><span class="num">1</span><span class="lbl">Iniziale</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 2)"><span class="num">2</span><span class="lbl">Base</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 3)"><span class="num">3</span><span class="lbl">Intermedio</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 4)"><span class="num">4</span><span class="lbl">Avanzato</span></button>
+        </div>
+      </div>
+
+      <div class="criterion-card" data-row="s5">
+        <div class="crit-name">Prontezza Operativa e Studio Digitale</div>
+        <div class="crit-desc">Ho assimilato i contenuti delle slide interattive e dei quiz di verifica sul Modulo Sicurezza, sentendomi pronto a operare in sicurezza al banco.</div>
+        <div class="score-row">
+          <button type="button" class="score-btn" onclick="setScore(this, 1)"><span class="num">1</span><span class="lbl">Iniziale</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 2)"><span class="num">2</span><span class="lbl">Base</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 3)"><span class="num">3</span><span class="lbl">Intermedio</span></button>
+          <button type="button" class="score-btn" onclick="setScore(this, 4)"><span class="num">4</span><span class="lbl">Avanzato</span></button>
+        </div>
+      </div>
+
+      <!-- SEZIONE 3: GNATOLOGIA E BIOMECCANICA -->
+      <div class="section-banner">
+        <h2>3. Gnatologia e Biomeccanica</h2>
+        <span class="tag" style="background:var(--accent);">Solo 4F · 5F</span>
+      </div>
+
+      <div id="notice3F" class="notice-3f">
+        Per la classe <strong>3F</strong> questa sezione non è prevista: il punteggio viene calcolato automaticamente sui 7 indicatori comuni (max 28 punti).
+      </div>
+
+      <div id="gnatologiaContainer">
+        <div class="criterion-card" data-row="g1">
+          <div class="crit-name">Anatomia Funzionale e Cinematica</div>
+          <div class="crit-desc">Conosco le componenti dell'apparato stomatognatico (ATM, muscoli masticatori, determinanti occlusali) e i movimenti mandibolari (Posselt, angolo di Bennett, guida condilare e incisiva).</div>
+          <div class="score-row">
+            <button type="button" class="score-btn" onclick="setScore(this, 1)"><span class="num">1</span><span class="lbl">Iniziale</span></button>
+            <button type="button" class="score-btn" onclick="setScore(this, 2)"><span class="num">2</span><span class="lbl">Base</span></button>
+            <button type="button" class="score-btn" onclick="setScore(this, 3)"><span class="num">3</span><span class="lbl">Intermedio</span></button>
+            <button type="button" class="score-btn" onclick="setScore(this, 4)"><span class="num">4</span><span class="lbl">Avanzato</span></button>
+          </div>
+        </div>
+
+        <div class="criterion-card" data-row="g2">
+          <div class="crit-name">Relazioni Intermascellari e Occlusione</div>
+          <div class="crit-desc">Distinguo Relazione Centrica (RC), Massima Intercuspidazione (MI/OC) e Dimensione Verticale (DVO/DVR), comprendendo l'uso dell'arco facciale e dell'articolatore.</div>
+          <div class="score-row">
+            <button type="button" class="score-btn" onclick="setScore(this, 1)"><span class="num">1</span><span class="lbl">Iniziale</span></button>
+            <button type="button" class="score-btn" onclick="setScore(this, 2)"><span class="num">2</span><span class="lbl">Base</span></button>
+            <button type="button" class="score-btn" onclick="setScore(this, 3)"><span class="num">3</span><span class="lbl">Intermedio</span></button>
+            <button type="button" class="score-btn" onclick="setScore(this, 4)"><span class="num">4</span><span class="lbl">Avanzato</span></button>
+          </div>
+        </div>
+
+        <div class="criterion-card" data-row="g3">
+          <div class="crit-name">Biomeccanica dei Carichi Protesici</div>
+          <div class="crit-desc">Analizzo la distribuzione delle forze occlusali (carichi assiali vs trasversali, leve, fulcri e bracci di resistenza) su elementi naturali, selle edentule e pilastri protesici.</div>
+          <div class="score-row">
+            <button type="button" class="score-btn" onclick="setScore(this, 1)"><span class="num">1</span><span class="lbl">Iniziale</span></button>
+            <button type="button" class="score-btn" onclick="setScore(this, 2)"><span class="num">2</span><span class="lbl">Base</span></button>
+            <button type="button" class="score-btn" onclick="setScore(this, 3)"><span class="num">3</span><span class="lbl">Intermedio</span></button>
+            <button type="button" class="score-btn" onclick="setScore(this, 4)"><span class="num">4</span><span class="lbl">Avanzato</span></button>
+          </div>
+        </div>
+
+        <div class="criterion-card" data-row="g4">
+          <div class="crit-name">Criteri Progettuali per la Protesi</div>
+          <div class="crit-desc">Collego gnatologia e biomeccanica al progetto (bilanciamento e stabilità in protesi mobile per la <strong>4F</strong>; gestione leve, contatti occlusali e dissipazione carichi su protesi complessa e impianti per la <strong>5F</strong>).</div>
+          <div class="score-row">
+            <button type="button" class="score-btn" onclick="setScore(this, 1)"><span class="num">1</span><span class="lbl">Iniziale</span></button>
+            <button type="button" class="score-btn" onclick="setScore(this, 2)"><span class="num">2</span><span class="lbl">Base</span></button>
+            <button type="button" class="score-btn" onclick="setScore(this, 3)"><span class="num">3</span><span class="lbl">Intermedio</span></button>
+            <button type="button" class="score-btn" onclick="setScore(this, 4)"><span class="num">4</span><span class="lbl">Avanzato</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIFLESSIONE METACOGNITIVA -->
+      <div class="section-banner">
+        <h2>4. Riflessione Personale</h2>
+        <span class="tag" style="background:#475569;">3 Domande</span>
+      </div>
+
+      <section class="card">
+        <div class="reflection-item">
+          <label for="q1">1. Ripensando all'Iceberg, quale parte delle mie basi (metodo, sicurezza, teoria) ritengo oggi più solida?</label>
+          <textarea id="q1" placeholder="Scrivi qui..."></textarea>
+        </div>
+        <div class="reflection-item">
+          <label for="q2">2. Quale argomento sento ancora debole e voglio rivedere prima di iniziare la pratica al banco?</label>
+          <textarea id="q2" placeholder="Indica eventuali dubbi..."></textarea>
+        </div>
+        <div class="reflection-item">
+          <label for="q3">3. Quale impegno pratico prendo fin dalla prima lezione in laboratorio per curare ciò che non si vede subito?</label>
+          <textarea id="q3" placeholder="Scrivi qui il tuo impegno..."></textarea>
+        </div>
+      </section>
+
+      <!-- RIEPILOGO PUNTEGGIO -->
+      <section class="card summary-card">
+        <div style="font-size:0.82rem; font-weight:700; text-transform:uppercase; color:var(--muted);">Risultato Autovalutazione</div>
+        <div class="score-big" id="scoreTotal">0 / 44</div>
+        <div class="level-pill" id="levelBadge">Seleziona i punteggi sopra</div>
+        <p style="font-size:0.86rem; color:var(--muted); margin:12px 0 0 0;">
+          <strong>3F (Max 28):</strong> 7–12 Iniziale · 13–17 Base · 18–23 Intermedio · 24–28 Avanzato<br />
+          <strong>4F/5F (Max 44):</strong> 11–18 Iniziale · 19–27 Base · 28–36 Intermedio · 37–44 Avanzato
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Barra fissa in basso su smartphone -->
+  <div class="bottom-bar">
+    <div class="bottom-score">
+      <div id="miniScore">0 / 44 pt</div>
+      <span id="miniProgress">0 di 11 voci</span>
+    </div>
+    <div class="bottom-actions">
+      <button type="button" class="btn-sm btn-reset" onclick="resetForm()">Azzera</button>
+      <button type="button" class="btn-sm btn-share" onclick="shareSummary()">Invia Riepilogo</button>
+      <button type="button" class="btn-sm btn-print" onclick="window.print()">PDF</button>
+    </div>
+  </div>
+
+  <script>
+    let currentClass = '4F';
+    const scores = {};
+
+    const labelsMap = {
+      i1: 'Teoria e Manualità (Iceberg)',
+      i2: 'Metodo e Responsabilità (Iceberg)',
+      s1: 'Prevenzione e DPI',
+      s2: 'Postazione, Impianti e Aspirazione',
+      s3: 'Sostanze, Schede SDS e Smaltimento',
+      s4: 'Ergonomia e Comportamento',
+      s5: 'Prontezza Operativa e Studio Digitale',
+      g1: 'Anatomia Funzionale e Cinematica',
+      g2: 'Relazioni Intermascellari e Occlusione',
+      g3: 'Biomeccanica dei Carichi Protesici',
+      g4: 'Criteri Progettuali per la Protesi'
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('evalDate').value = today;
+      updateSummary();
+    });
+
+    function selectClass(cls) {
+      currentClass = cls;
+      document.querySelectorAll('.class-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.class === cls);
+      });
+
+      const gnatBox = document.getElementById('gnatologiaContainer');
+      const notice3F = document.getElementById('notice3F');
+      const pillGnat = document.getElementById('pillGnat');
+
+      if (cls === '3F') {
+        gnatBox.style.display = 'none';
+        notice3F.style.display = 'block';
+        pillGnat.classList.add('off');
+        pillGnat.textContent = '— Gnatologia (solo 4F/5F)';
+      } else {
+        gnatBox.style.display = 'block';
+        notice3F.style.display = 'none';
+        pillGnat.classList.remove('off');
+        pillGnat.textContent = '✓ Gnatologia & Biomeccanica';
+      }
+
+      updateSummary();
+    }
+
+    function setScore(btn, val) {
+      const card = btn.closest('.criterion-card');
+      const rowId = card.dataset.row;
+      scores[rowId] = val;
+
+      card.classList.add('answered');
+      card.querySelectorAll('.score-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const baseKeys = ['i1', 'i2', 's1', 's2', 's3', 's4', 's5'];
+      const gnatKeys = ['g1', 'g2', 'g3', 'g4'];
+      const activeKeys = currentClass === '3F' ? baseKeys : [...baseKeys, ...gnatKeys];
+
+      let total = 0;
+      let count = 0;
+
+      activeKeys.forEach(k => {
+        if (scores[k]) {
+          total += scores[k];
+          count++;
+        }
+      });
+
+      const maxScore = currentClass === '3F' ? 28 : 44;
+      const requiredItems = activeKeys.length;
+
+      document.getElementById('scoreTotal').textContent = `${total} / ${maxScore}`;
+      document.getElementById('miniScore').textContent = `${total} / ${maxScore} pt`;
+      document.getElementById('miniProgress').textContent = `${count} di ${requiredItems} voci`;
+
+      const badge = document.getElementById('levelBadge');
+      badge.className = 'level-pill';
+
+      if (count === 0) {
+        badge.textContent = 'Seleziona i punteggi sopra';
+        return;
+      }
+
+      if (count < requiredItems) {
+        badge.textContent = `Compilati ${count} su ${requiredItems} indicatori (${total} pt)`;
+        return;
+      }
+
+      if (currentClass === '3F') {
+        if (total <= 12) {
+          badge.textContent = 'Livello 1: Iniziale – Da consolidare';
+          badge.classList.add('level-1');
+        } else if (total <= 17) {
+          badge.textContent = 'Livello 2: Base – Pronto con supporto';
+          badge.classList.add('level-2');
+        } else if (total <= 23) {
+          badge.textContent = 'Livello 3: Intermedio – Pronto al banco';
+          badge.classList.add('level-3');
+        } else {
+          badge.textContent = 'Livello 4: Avanzato – Piena padronanza';
+          badge.classList.add('level-4');
+        }
+      } else {
+        if (total <= 18) {
+          badge.textContent = 'Livello 1: Iniziale – Da consolidare';
+          badge.classList.add('level-1');
+        } else if (total <= 27) {
+          badge.textContent = 'Livello 2: Base – Pronto con supporto';
+          badge.classList.add('level-2');
+        } else if (total <= 36) {
+          badge.textContent = 'Livello 3: Intermedio – Autonomia progettuale';
+          badge.classList.add('level-3');
+        } else {
+          badge.textContent = 'Livello 4: Avanzato – Piena padronanza';
+          badge.classList.add('level-4');
+        }
+      }
+    }
+
+    async function shareSummary() {
+      const name = document.getElementById('studentName').value.trim() || 'Studente (non inserito)';
+      const dateVal = document.getElementById('evalDate').value;
+      const baseKeys = ['i1', 'i2', 's1', 's2', 's3', 's4', 's5'];
+      const gnatKeys = ['g1', 'g2', 'g3', 'g4'];
+      const activeKeys = currentClass === '3F' ? baseKeys : [...baseKeys, ...gnatKeys];
+
+      let total = 0;
+      let lines = [];
+      activeKeys.forEach(k => {
+        const val = scores[k] || '-';
+        if (scores[k]) total += scores[k];
+        lines.push(`• ${labelsMap[k]}: ${val}/4`);
+      });
+
+      const maxScore = currentClass === '3F' ? 28 : 44;
+      const levelText = document.getElementById('levelBadge').textContent;
+      const q1 = document.getElementById('q1').value.trim() || '-';
+      const q2 = document.getElementById('q2').value.trim() || '-';
+      const q3 = document.getElementById('q3').value.trim() || '-';
+
+      const summaryText =
+`AUTOVALUTAZIONE PRE-LABORATORIO
+Istituto "Alfonso Casanova" – Prof. V. Dente
+Studente: ${name} | Classe: ${currentClass} | Data: ${dateVal}
+Punteggio: ${total}/${maxScore} (${levelText})
+
+DETTAGLIO INDICATORI:
+${lines.join('
+')}
+
+RIFLESSIONE PERSONALE:
+1) Parte più solida dell'Iceberg: ${q1}
+2) Aspetti da rivedere prima del banco: ${q2}
+3) Impegno operativo in laboratorio: ${q3}`;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `Autovalutazione ${name} - ${currentClass}`,
+            text: summaryText
+          });
+          return;
+        } catch (err) {
+          // Fallback su clipboard se l'utente annulla o non supportato
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(summaryText);
+        alert('Riepilogo copiato negli appunti! Ora puoi incollarlo direttamente in chat o su Classroom.');
+      } catch (e) {
+        prompt('Copia il testo qui sotto e invialo in chat:', summaryText);
+      }
+    }
+
+    function resetForm() {
+      for (const key in scores) {
+        delete scores[key];
+      }
+      document.querySelectorAll('.criterion-card').forEach(c => c.classList.remove('answered'));
+      document.querySelectorAll('.score-btn').forEach(b => b.classList.remove('selected'));
+      document.getElementById('studentName').value = '';
+      document.getElementById('q1').value = '';
+      document.getElementById('q2').value = '';
+      document.getElementById('q3').value = '';
+      updateSummary();
+    }
+  </script>
+</body>
+</html>
